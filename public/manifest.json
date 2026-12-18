@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "LinkNest",
+  "version": "1.0.0",
+  "description": "A free, local-first visual bookmark workspace.",
+  "chrome_url_overrides": {
+    "newtab": "index.html"
+  },
+  "permissions": [
+    "bookmarks",
+    "tabs",
+    "favicon"
+  ]
+}
