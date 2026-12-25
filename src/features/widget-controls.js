@@ -162,6 +162,28 @@ export function createWidgetControls({ data, save, render, icon }) {
   }
   function bindPageWidgetDrag() {
     const page = data.activePage;
+    document.querySelectorAll('[data-clock-color], [data-clock-color-reset]').forEach((control) => {
+      control.addEventListener('click', (event) => event.stopPropagation());
+      control.addEventListener('dragstart', (event) => event.preventDefault());
+      const widget = control.closest('[data-page-widget]');
+      const clock = (data.clockWidgetsByPage?.[page] || []).find((item) => item.id === widget?.dataset.pageWidget);
+      if (!clock) return;
+      if (control.matches('[data-clock-color]')) {
+        control.addEventListener('input', () => widget.style.setProperty('--clock-text', control.value));
+        control.addEventListener('change', () => {
+          clock.textColor = control.value;
+          save();
+        });
+      } else {
+        control.addEventListener('click', () => {
+          delete clock.textColor;
+          widget.style.removeProperty('--clock-text');
+          const input = widget.querySelector('[data-clock-color]');
+          if (input) input.value = clock.hideBackground ? '#28231f' : '#ffffff';
+          save();
+        });
+      }
+    });
     document
       .querySelectorAll('.clock-board-widget[data-page-widget] [data-clock-appearance]')
       .forEach((button) => {
@@ -174,6 +196,8 @@ export function createWidgetControls({ data, save, render, icon }) {
           if (!clock) return;
           clock.hideBackground = !clock.hideBackground;
           widget.classList.toggle('clock-no-background', clock.hideBackground);
+          const color = widget.querySelector('[data-clock-color]');
+          if (color && !clock.textColor) color.value = clock.hideBackground ? '#28231f' : '#ffffff';
           const label = clock.hideBackground ? 'Show clock background' : 'Hide clock background';
           button.setAttribute('aria-label', label);
           button.setAttribute('aria-pressed', String(clock.hideBackground));
@@ -181,8 +205,10 @@ export function createWidgetControls({ data, save, render, icon }) {
           save();
         });
       });
-    document.querySelectorAll('.page-widget[data-page-widget]').forEach((item) =>
-      item.querySelector('[data-remove-page-widget]')?.addEventListener('click', () => {
+    document.querySelectorAll('.page-widget[data-page-widget]').forEach((item) => {
+      const remove = item.querySelector('[data-remove-page-widget]');
+      if (remove) remove.title = 'Remove widget';
+      remove?.addEventListener('click', () => {
         if (item.dataset.pageWidget.startsWith('clock')) {
           const id = item.dataset.pageWidget;
           data.clockWidgetsByPage[page] = (data.clockWidgetsByPage[page] || []).filter(
@@ -214,8 +240,8 @@ export function createWidgetControls({ data, save, render, icon }) {
           delete data.widgetColumnByPage[page][item.dataset.pageWidget];
         save();
         render();
-      }),
-    );
+      });
+    });
   }
   /* Widgets and boards use the same per-page canvas placement. */
 

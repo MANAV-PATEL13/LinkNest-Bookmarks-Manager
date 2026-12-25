@@ -30,6 +30,15 @@ export function createWidgetMarkup({ data, icon, esc }) {
       : '';
   }
   function withWidgetResize(markup, type) {
+    if (type.startsWith('clock')) {
+      const clock = (data.clockWidgetsByPage?.[data.activePage] || []).find((item) => item.id === type);
+      const color = /^#[0-9a-f]{6}$/i.test(clock?.textColor || '') ? clock.textColor : '';
+      if (color) markup = markup.replace('<article style="', '<article style="--clock-text:' + color + ';');
+      markup = markup.replace('<div class="clock-board-header">',
+        '<label class="clock-color-control" title="Clock text color"><input type="color" data-clock-color aria-label="Clock text color" value="' + (color || (clock?.hideBackground ? '#28231f' : '#ffffff')) + '"></label><button type="button" class="clock-color-reset" data-clock-color-reset title="Reset clock text color" aria-label="Reset clock text color">↺</button><div class="clock-board-header">');
+    }
+    const remove = markup.match(/<button type="button" class="widget-remove"[^>]*>.*?<\/button>/)?.[0];
+    if (remove) markup = markup.replace(remove, '').replace('</article>', remove + '</article>');
     return markup.replace(
       '</article>',
       `<button type="button" class="widget-resize-handle" data-widget-resize="${type}" aria-label="Resize widget" title="Drag to resize"></button></article>`,

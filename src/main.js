@@ -6,6 +6,73 @@ import packageInfo from '../package.json';
 import { createWidgetMarkup } from './features/widget-markup.js';
 import { createWidgetControls } from './features/widget-controls.js';
 import { createWallpaperFeatures } from './features/wallpapers.js';
+import { showWelcomeGuide as startWelcomeGuide } from './features/welcome-guide.js';
+const firstVisit = !localStorage.getItem('bookmarkWorkspace') && !localStorage.getItem('linknestGuideSeen');
+function showWelcomeGuide() {
+  document.querySelector('#modal')?.replaceChildren();
+  activeSettingsPanel = 'general';
+  let openedDock = false;
+  let openedGroup = false;
+  const closeTourForms = (section) => {
+    if ((section !== 'pageName' && document.querySelector('#pageForm')) ||
+        (section !== 'boardName' && document.querySelector('#boardForm'))) {
+      document.querySelector('#modal').replaceChildren();
+    }
+  };
+  const closeGroup = () => {
+    const group = document.querySelector('.dock-group');
+    if (openedGroup && group) group.open = false;
+    openedGroup = false;
+  };
+  const closeSettings = () => {
+    if (document.querySelector('.settings-layout')) {
+      document.querySelector('#modal').replaceChildren();
+      activeSettingsPanel = 'general';
+    }
+  };
+  startWelcomeGuide({
+    prepareStep(section, target) {
+      closeTourForms(section);
+      if (section !== 'tools') closeGroup();
+      const needsWidgetSettings = (section === 'removeWidget' && !document.querySelector('.board-grid [data-remove-page-widget]')) ||
+        (section === 'clockColor' && !document.querySelector('.board-grid [data-clock-color]'));
+      if (section !== 'widgets' && !needsWidgetSettings && section !== 'pageName' && section !== 'boardName' && document.querySelector('#modal .veil')) {
+        document.querySelector('#modal').replaceChildren();
+      }
+      if (section === 'widgets' || needsWidgetSettings) {
+        if (!document.querySelector('.settings-layout')) customizeModal();
+        document.querySelector('[data-settings-panel="widgets"]')?.click();
+      } else {
+        closeSettings();
+        if (section === 'pageOptions') pageOptionsModal(data.activePage);
+        if (section === 'pageName' && !document.querySelector('#pageForm')) {
+          document.querySelector('.addpage')?.click();
+        }
+        if (section === 'boardName' && !document.querySelector('#boardForm')) boardModal();
+        if (section === 'tools') {
+          const toggle = document.querySelector('#dockToggle');
+          if (toggle?.getAttribute('aria-expanded') !== 'true') {
+            toggle?.click();
+            openedDock = true;
+          }
+          const group = document.querySelector(target)?.closest('.dock-group');
+          if (group && !group.open) {
+            group.open = true;
+            openedGroup = true;
+          }
+        }
+      }
+    },
+    onClose() {
+      closeSettings();
+      closeTourForms();
+      closeGroup();
+      if (openedDock && document.querySelector('#dockToggle')?.getAttribute('aria-expanded') === 'true') {
+        document.querySelector('#dockToggle').click();
+      }
+    },
+  });
+}
 const APP_VERSION = packageInfo.version;
 const seed = {
   pages: [{ id: 'home', name: 'Home' }],
@@ -999,6 +1066,19 @@ function bind() {
         render();
       }),
   );
+  document.querySelectorAll('.page[data-page]').forEach((tab) => {
+    tab.title += ' · Right-click for page options';
+    tab.addEventListener('contextmenu', (event) => {
+      event.preventDefault();
+      pageOptionsModal(tab.dataset.page);
+    });
+    tab.addEventListener('keydown', (event) => {
+      if (event.key === 'ContextMenu' || (event.shiftKey && event.key === 'F10')) {
+        event.preventDefault();
+        pageOptionsModal(tab.dataset.page);
+      }
+    });
+  });
   const pageStrip = document.querySelector('.page-scroll');
   let pageScrollTimer;
   const centerTab = () => {
@@ -1485,8 +1565,11 @@ function pinPageModal() {
         const pinned = data.pinnedPageIds.includes(item.id);
         return `<button class="pin-page-choice ${pinned ? 'selected' : ''}" data-pin-page="${item.id}" aria-pressed="${pinned}">${icon(pinned ? 'pin' : 'globe')}<span>${esc(item.name)}</span><small>${pinned ? 'Pinned' : 'Pin page'}</small></button>`;
       })
-      .join('')}</div>`,
+      .join('')}</div><div class="page-options-list"><strong>Page options</strong>${data.pages.map((item) => `<button type="button" data-page-options="${item.id}">${esc(item.name)}</button>`).join('')}</div>`,
   );
+  document.querySelectorAll('[data-page-options]').forEach((button) => {
+    button.onclick = () => pageOptionsModal(button.dataset.pageOptions);
+  });
   document.querySelectorAll('[data-pin-page]').forEach(
     (button) =>
       (button.onclick = () => {
@@ -1738,6 +1821,12 @@ function customizeModal() {
         '',
       )}</div></div></label></section></div><div class="settings-panel" id="settingsInfoPanel" hidden><section class="settings-card info-project-card"><div class="info-hero"><div><div class="info-project-mark">LinkNest</div><span>Personal bookmark workspace</span></div><span class="info-version">v${APP_VERSION}</span></div><p>Keep bookmarks organized across custom pages and boards. Personalize your workspace with widgets, wallpapers, and quick actions.</p><div class="info-detail-row"><strong>Project</strong><a href="https://github.com/MANAV-PATEL13/LinkNest-Bookmarks-Manager" target="_blank" rel="noreferrer">Open LinkNest repository <span aria-hidden="true">↗</span></a></div><div class="info-detail-row"><strong>Developer</strong><a href="https://github.com/MANAV-PATEL13" target="_blank" rel="noreferrer">Manav Patel</a></div></section><section class="settings-card"><h3>CONTACT</h3><div class="info-detail-row"><strong>Email</strong><a href="mailto:manavjpatel2006@gmail.com">manavjpatel2006@gmail.com</a></div><div class="info-detail-row"><strong>GitHub</strong><a href="https://github.com/MANAV-PATEL13" target="_blank" rel="noreferrer">@MANAV-PATEL13 <span aria-hidden="true">↗</span></a></div></section></div></div></div>`,
   );
+  const guideButton = document.createElement('button');
+  guideButton.type = 'button';
+  guideButton.className = 'guide-reopen';
+  guideButton.textContent = 'Open tutorial guide';
+  guideButton.onclick = showWelcomeGuide;
+  document.querySelector('#settingsInfoPanel').prepend(guideButton);
   document.querySelector('.settings-x').onclick = () => {
     document.querySelector('#modal').replaceChildren();
     activeSettingsPanel = 'general';
@@ -2066,11 +2155,46 @@ async function importNativeBookmarks() {
     );
   }
 }
+function pageOptionsModal(id) {
+  const page = data.pages.find((item) => item.id === id);
+  if (!page) return;
+  const boards = data.boards.filter((board) => board.page === id);
+  const links = boards.reduce((count, board) => count + (board.links?.length || 0), 0);
+  modal('Page options', `<div class="page-options-panel">
+    <div class="page-options-summary"><span class="page-options-avatar" aria-hidden="true">${esc(page.name.slice(0, 1).toUpperCase())}</span><div><strong>${esc(page.name)}</strong><small>${boards.length} boards · ${links} bookmarks</small></div></div>
+    <div class="page-options-section"><button type="button" class="page-delete-action page-action-row" ${data.pages.length < 2 ? 'disabled' : ''}>
+      <span class="page-action-icon" aria-hidden="true">${icon('trash')}</span><span><strong>Remove page</strong><small>${data.pages.length < 2 ? 'Keep at least one page' : 'Move this page and its contents to Trash'}</small></span>
+    </button></div></div>`);
+  document.querySelector('.page-delete-action').onclick = () => {
+    modal('Remove page?', `<div class="page-options-panel"><p class="page-confirm-copy">Move <strong>${esc(page.name)}</strong> and its contents to Trash? You can restore them later.</p><div class="page-confirm-actions"><button type="button" id="cancelRemovePage">Cancel</button><button type="button" class="page-confirm-delete" id="confirmRemovePage">${icon('trash')} Move to Trash</button></div></div>`);
+    document.querySelector('#cancelRemovePage').onclick = () => pageOptionsModal(id);
+    document.querySelector('#confirmRemovePage').onclick = () => {
+      if (data.pages.length < 2) return;
+      const fields = ['clockWidgetsByPage', 'widgetColumnByPage', 'widgetSizesByPage', 'canvasColumnOrder'];
+      const lists = ['clockPages', 'weatherPages', 'timerPages', 'countdownPages', 'pinnedPageIds'];
+      const entry = { pageData: page, boards: data.boards.filter((board) => board.page === id), fields: {}, lists: {} };
+      for (const field of fields) {
+        if (data[field]?.[id] !== undefined) entry.fields[field] = data[field][id];
+        if (data[field]) delete data[field][id];
+      }
+      for (const list of lists) {
+        entry.lists[list] = data[list].includes(id);
+        data[list] = data[list].filter((value) => value !== id);
+      }
+      data.trash.push(entry);
+      data.boards = data.boards.filter((board) => board.page !== id);
+      data.pages = data.pages.filter((item) => item.id !== id);
+      if (data.activePage === id) data.activePage = data.pages[0].id;
+      save();
+      render();
+    };
+  };
+}
 function showTrash() {
   modal(
     'Recently deleted',
     data.trash.length
-      ? `<div class="trash-list">${data.trash.map((x, i) => `<div class="trash-item"><span>${esc(x.link?.[0] || x.boardData?.title || 'Board')}</span><button data-restore="${i}">Restore</button><button class="danger" data-purge="${i}">Delete</button></div>`).join('')}</div><button class="danger" id="emptyTrash">Empty trash</button>`
+      ? `<div class="trash-list">${data.trash.map((x, i) => `<div class="trash-item"><span>${esc(x.pageData?.name || x.link?.[0] || x.boardData?.title || 'Board')}</span><button data-restore="${i}">Restore</button><button class="danger" data-purge="${i}">Delete</button></div>`).join('')}</div><button class="danger" id="emptyTrash">Empty trash</button>`
       : '<p class="muted">Trash is empty.</p>',
   );
   document.querySelectorAll('[data-restore]').forEach(
@@ -2089,6 +2213,13 @@ function showTrash() {
             });
         }
         if (x.boardData) data.boards.push(x.boardData);
+        if (x.pageData) {
+          data.pages.push(x.pageData);
+          data.boards.push(...x.boards);
+          for (const [field, value] of Object.entries(x.fields)) (data[field] ??= {})[x.pageData.id] = value;
+          for (const [list, included] of Object.entries(x.lists)) if (included && !data[list].includes(x.pageData.id)) data[list].push(x.pageData.id);
+          data.activePage = x.pageData.id;
+        }
         save();
         render();
       }),
@@ -2203,6 +2334,7 @@ window.addEventListener('resize', () => {
 });
 render();
 applyWallpaper();
+if (firstVisit) showWelcomeGuide();
 function updateFlipClocks(now) {
   const hour = String(now.getHours() % 12 || 12).padStart(2, '0'),
     minute = String(now.getMinutes()).padStart(2, '0'),

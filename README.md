@@ -8,6 +8,10 @@ LinkNest is a local-first bookmark dashboard that replaces the browser new tab w
 - Import bookmarks from the browser in the extension, or import an HTML export, JSON backup, or text file of URLs.
 - Export and restore a JSON workspace backup.
 - Add clock, stopwatch, countdown timer, and weather widgets to pages. Weather can use a searched city or your device location.
+- Drag widgets from **Settings → Widgets** onto a page and resize them using their corner handles. Hover over a widget and select **×** to remove it.
+- Customize each clock's text color with its color picker. Use the eye button to show or hide its background and the reset button to restore the default text color.
+- Right-click a page tab to open **Page options**, or use the pin menu to select a page under **Page options**. Removed pages and their contents can be restored from Trash. LinkNest keeps at least one page.
+- Follow the interactive welcome guide on first use to explore pages, boards, the bottom toolbar, and widgets. Reopen the guide from **Settings → Info**.
 - Choose included wallpapers or use an image from your device. Set theme-specific wallpaper and adjust board color, opacity, blur, and dimming.
 - Switch between dark and light themes, choose a display language, and tune layout and bookmark display settings.
 - Use drag and drop, multi-select, keyboard shortcuts, privacy mode, and quick actions to manage the workspace.
