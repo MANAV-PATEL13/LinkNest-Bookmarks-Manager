@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "generatedAt": "2026-04-04T13:59:00.869Z",
+  "generatedAt": "2026-12-21T00:00:00.000Z",
   "themeDefaults": {
     "dark": {
       "primary": "#05E57B",
@@ -69,6 +69,17 @@
   },
   "themes": {
     "dark": [
+      {
+        "id": "dark/custom/blue-hour-harbor-drive",
+        "file": "wallpaper/custom/blue-hour-harbor-drive.webp",
+        "label": "Blue Hour Harbor Drive",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
       {
         "id": "dark/10041",
         "file": "wallpaper/dark/10041.webp",
@@ -1030,9 +1041,251 @@
             "bottomOpacity": 0.2
           }
         }
+      },
+      {
+        "id": "dark/custom/midnight-formula-one",
+        "file": "wallpaper/custom/midnight-formula-one.webp",
+        "label": "Midnight Formula One",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/brooklyn-bridge-dusk",
+        "file": "wallpaper/custom/brooklyn-bridge-dusk.webp",
+        "label": "Brooklyn Bridge at Dusk",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/amber-city-towers",
+        "file": "wallpaper/custom/amber-city-towers.webp",
+        "label": "Amber City Towers",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/autumn-city-skyline",
+        "file": "wallpaper/custom/autumn-city-skyline.webp",
+        "label": "Autumn Skyline",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/city-lights-after-dark",
+        "file": "wallpaper/custom/city-lights-after-dark.webp",
+        "label": "City Lights After Dark",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/violet-mountain-night",
+        "file": "wallpaper/custom/violet-mountain-night.webp",
+        "label": "Violet Mountain Night",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/golden-hour-lake",
+        "file": "wallpaper/custom/golden-hour-lake.webp",
+        "label": "Golden Hour Lake",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/autumn-european-landmark",
+        "file": "wallpaper/custom/autumn-european-landmark.webp",
+        "label": "Autumn European Landmark",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/alpine-lake-at-dusk",
+        "file": "wallpaper/custom/alpine-lake-at-dusk.webp",
+        "label": "Alpine Lake at Dusk",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/aurora-over-mountains",
+        "file": "wallpaper/custom/aurora-over-mountains.webp",
+        "label": "Aurora over Mountains",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/violin-in-the-dark",
+        "file": "wallpaper/custom/violin-in-the-dark.webp",
+        "label": "Violin in the Dark",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/abstract-celestial-figure",
+        "file": "wallpaper/custom/abstract-celestial-figure.webp",
+        "label": "Abstract Celestial Figure",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/sunset-over-water",
+        "file": "wallpaper/custom/sunset-over-water.webp",
+        "label": "Sunset over Water",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/solitary-winter-tree",
+        "file": "wallpaper/custom/solitary-winter-tree.webp",
+        "label": "Solitary Winter Tree",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/new-york-from-above",
+        "file": "wallpaper/custom/new-york-from-above.webp",
+        "label": "New York from Above",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/moonlit-mountain",
+        "file": "wallpaper/custom/moonlit-mountain.webp",
+        "label": "Moonlit Mountain",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/red-veil",
+        "file": "wallpaper/custom/red-veil.webp",
+        "label": "Red Veil",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/deadpool-in-the-shadows",
+        "file": "wallpaper/custom/deadpool-in-the-shadows.webp",
+        "label": "Deadpool in the Shadows",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/mustang-under-red-lights",
+        "file": "wallpaper/custom/mustang-under-red-lights.webp",
+        "label": "Mustang under Red Lights",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/inked-spider-man",
+        "file": "wallpaper/custom/inked-spider-man.webp",
+        "label": "Inked Spider-Man",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
+      },
+      {
+        "id": "dark/custom/sydney-harbour-sunset",
+        "file": "wallpaper/custom/sydney-harbour-sunset.webp",
+        "label": "Sydney Harbour at Sunset",
+        "style": {
+          "primary": "#75C9FF",
+          "boardBackgroundColor": "#101A29",
+          "boardBackgroundOpacity": 0.56,
+          "boardBackdropBlur": 15
+        }
       }
     ],
     "light": [
+      {
+        "id": "light/custom/blue-hour-harbor-drive",
+        "file": "wallpaper/custom/blue-hour-harbor-drive.webp",
+        "label": "Blue Hour Harbor Drive",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
       {
         "id": "light/10025",
         "file": "wallpaper/light/10025.webp",
@@ -1364,6 +1617,237 @@
             "bottomColor": "#F5F4F0",
             "bottomOpacity": 0
           }
+        }
+      },
+      {
+        "id": "light/custom/midnight-formula-one",
+        "file": "wallpaper/custom/midnight-formula-one.webp",
+        "label": "Midnight Formula One",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/brooklyn-bridge-dusk",
+        "file": "wallpaper/custom/brooklyn-bridge-dusk.webp",
+        "label": "Brooklyn Bridge at Dusk",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/amber-city-towers",
+        "file": "wallpaper/custom/amber-city-towers.webp",
+        "label": "Amber City Towers",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/autumn-city-skyline",
+        "file": "wallpaper/custom/autumn-city-skyline.webp",
+        "label": "Autumn Skyline",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/city-lights-after-dark",
+        "file": "wallpaper/custom/city-lights-after-dark.webp",
+        "label": "City Lights After Dark",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/violet-mountain-night",
+        "file": "wallpaper/custom/violet-mountain-night.webp",
+        "label": "Violet Mountain Night",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/golden-hour-lake",
+        "file": "wallpaper/custom/golden-hour-lake.webp",
+        "label": "Golden Hour Lake",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/autumn-european-landmark",
+        "file": "wallpaper/custom/autumn-european-landmark.webp",
+        "label": "Autumn European Landmark",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/alpine-lake-at-dusk",
+        "file": "wallpaper/custom/alpine-lake-at-dusk.webp",
+        "label": "Alpine Lake at Dusk",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/aurora-over-mountains",
+        "file": "wallpaper/custom/aurora-over-mountains.webp",
+        "label": "Aurora over Mountains",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/violin-in-the-dark",
+        "file": "wallpaper/custom/violin-in-the-dark.webp",
+        "label": "Violin in the Dark",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/abstract-celestial-figure",
+        "file": "wallpaper/custom/abstract-celestial-figure.webp",
+        "label": "Abstract Celestial Figure",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/sunset-over-water",
+        "file": "wallpaper/custom/sunset-over-water.webp",
+        "label": "Sunset over Water",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/solitary-winter-tree",
+        "file": "wallpaper/custom/solitary-winter-tree.webp",
+        "label": "Solitary Winter Tree",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/new-york-from-above",
+        "file": "wallpaper/custom/new-york-from-above.webp",
+        "label": "New York from Above",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/moonlit-mountain",
+        "file": "wallpaper/custom/moonlit-mountain.webp",
+        "label": "Moonlit Mountain",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/red-veil",
+        "file": "wallpaper/custom/red-veil.webp",
+        "label": "Red Veil",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/deadpool-in-the-shadows",
+        "file": "wallpaper/custom/deadpool-in-the-shadows.webp",
+        "label": "Deadpool in the Shadows",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/mustang-under-red-lights",
+        "file": "wallpaper/custom/mustang-under-red-lights.webp",
+        "label": "Mustang under Red Lights",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/inked-spider-man",
+        "file": "wallpaper/custom/inked-spider-man.webp",
+        "label": "Inked Spider-Man",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
+        }
+      },
+      {
+        "id": "light/custom/sydney-harbour-sunset",
+        "file": "wallpaper/custom/sydney-harbour-sunset.webp",
+        "label": "Sydney Harbour at Sunset",
+        "style": {
+          "primary": "#187E83",
+          "boardBackgroundColor": "#F6F8FA",
+          "boardBackgroundOpacity": 0.48,
+          "boardBackdropBlur": 14
         }
       }
     ]

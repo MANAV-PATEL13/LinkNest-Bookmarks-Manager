@@ -1,4 +1,4 @@
-import {defineConfig} from 'vite';
+import { defineConfig } from 'vite';
 
 export default defineConfig({
   build: {
@@ -7,6 +7,6 @@ export default defineConfig({
     sourcemap: false,
     minify: 'esbuild',
     cssMinify: 'esbuild',
-    target: 'es2022'
-  }
+    target: 'es2022',
+  },
 });

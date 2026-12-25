@@ -1,48 +1,71 @@
 # LinkNest
 
-![LinkNest dashboard preview](assets/linknest-preview.webp)
+LinkNest is a local-first bookmark dashboard that replaces the browser new tab with a visual workspace. Organize links into boards and pages, customize the look, and keep your workspace in the browser profile. No account or cloud service is required.
 
-A free, independent, local-first bookmark dashboard inspired by the LumiList workflow. It includes site favicons, drag-and-drop bookmark and board organization, bookmark editing and trash/restore, pages, search, privacy mode, wallpaper/theme customization, browser bookmark import, and JSON backup/restore. It has no account, subscription, or paid feature gate. Your data stays in this browser profile unless you export it.
+## Features
 
-I built LinkNest as a free alternative to LumiList because I wanted this kind of bookmark dashboard without paying a monthly subscription. The extension is available as a direct ZIP download, so you can install it manually for free.
+- Create multiple pages and organize bookmarks into boards. Rename, move, sort, search, edit, and remove bookmarks; removed items can be restored from Trash.
+- Import bookmarks from the browser in the extension, or import an HTML export, JSON backup, or text file of URLs.
+- Export and restore a JSON workspace backup.
+- Add clock, stopwatch, countdown timer, and weather widgets to pages. Weather can use a searched city or your device location.
+- Choose included wallpapers or use an image from your device. Set theme-specific wallpaper and adjust board color, opacity, blur, and dimming.
+- Switch between dark and light themes, choose a display language, and tune layout and bookmark display settings.
+- Use drag and drop, multi-select, keyboard shortcuts, privacy mode, and quick actions to manage the workspace.
 
-## Run as a web app
+## Run locally
 
-1. Install Node.js 20 or newer.
-2. Run `npm install`.
-3. Run `npm run dev` and open the address printed by Vite.
+Requirements: Node.js 20 or newer.
 
-## Install as a free Brave/Chrome new tab
+```sh
+npm install
+npm run dev
+```
 
-1. Run `npm run build`.
-2. Open `brave://extensions` (or `chrome://extensions`) and enable **Developer mode**.
-3. Choose **Load unpacked** and select this project's `extension` folder.
-4. Open a new tab to use the dashboard. The extension can read browser bookmarks only when you use its import option.
+Open the local URL printed by Vite. The web app stores workspace data in this browser's local storage. For a production build, run:
 
-## Share it for free
+```sh
+npm run build
+```
 
-You can share LinkNest without publishing it to the Chrome Web Store. Recipients will need to install it manually, and updates will not install automatically.
+The build is written to the `extension` directory.
 
-[Download the LinkNest extension ZIP](linknest.zip)
+## Install the browser extension
 
-1. Build the extension:
-   ```powershell
-   npm run build
-   ```
-2. Create a ZIP containing the contents of the `extension` folder:
-   ```powershell
-   Compress-Archive -Path .\extension\* -DestinationPath .\LinkNest.zip -Force
-   ```
-3. Upload the ZIP as a GitHub Release asset or share it from another download page. The repository also includes a [direct ZIP download](linknest.zip).
-4. Recipients download and extract the ZIP, open `brave://extensions` or `chrome://extensions`, enable **Developer mode**, and choose **Load unpacked**. They must select the extracted folder containing `manifest.json`.
+LinkNest is a Chromium extension that replaces the new tab page. To load it in Chrome or Brave:
 
-To update, replace the extracted files with the new release and click **Reload** for LinkNest on the browser's extensions page.
+1. Run `npm install` and `npm run build`.
+2. Open `chrome://extensions` or `brave://extensions` and turn on **Developer mode**.
+3. Choose **Load unpacked** and select the generated `extension` directory.
+4. Open a new tab to use LinkNest.
 
-The dashboard keeps data in extension local storage for the extension build, or the site's local storage for the web build. Export a JSON backup to move your workspace to another browser profile. There is no cloud sync or paid service.
+The extension requests bookmark access for importing browser bookmarks, tab access for saving the current tab, and favicon access for bookmark icons. Browser bookmarks are read only when you choose the import action. The extension build stores its workspace in extension local storage.
 
-This is an independent implementation based on the behavior visible in the supplied LumiList extension. It does not include LumiList's private source code or backend services, and it cannot reproduce account-based sync or mobile apps.
+## Share a build
 
+You can distribute a ZIP for manual installation:
 
-## Developer
+```powershell
+npm run build
+Compress-Archive -Path .\extension\* -DestinationPath .\LinkNest.zip -Force
+```
+
+Share the resulting ZIP. Recipients should extract it, open `chrome://extensions` or `brave://extensions`, enable **Developer mode**, and choose **Load unpacked**, selecting the extracted directory that contains `manifest.json`. Updates do not install automatically; after replacing the extracted files, click **Reload** on the extensions page.
+
+## Data and privacy
+
+LinkNest has no account or cloud sync. Workspace data stays in the current browser profile unless you export a backup. Device wallpaper images and weather location settings are kept in that browser as well. Weather data is retrieved from Open-Meteo; city search uses a geocoding service.
+
+## Development
+
+- `npm run dev` starts the Vite development server.
+- `npm run build` creates the extension build in `extension/`.
+- `npm run preview` serves the production build locally.
+- `npm run format` formats the JavaScript, CSS, HTML, package file, and Vite config.
+
+## License
+
+See [LICENSE](LICENSE).
+
+## Author
 
 Created by [Manav Patel](https://github.com/MANAV-PATEL13).
