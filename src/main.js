@@ -7,11 +7,17 @@ import { createWidgetMarkup } from './features/widget-markup.js';
 import { createWidgetControls } from './features/widget-controls.js';
 import { createWallpaperFeatures } from './features/wallpapers.js';
 import { showWelcomeGuide as startWelcomeGuide } from './features/welcome-guide.js';
+import { createHelpGuidePanel } from './features/help-guide.js';
 const firstVisit = !localStorage.getItem('bookmarkWorkspace') && !localStorage.getItem('linknestGuideSeen');
-function showWelcomeGuide() {
+function showWelcomeGuide(startIndex = 0) {
   document.querySelector('#modal')?.replaceChildren();
   activeSettingsPanel = 'general';
   let openedDock = false;
+  const dockToggle = document.querySelector('#dockToggle');
+  if (dockToggle?.getAttribute('aria-expanded') === 'false') {
+    dockToggle.click();
+    openedDock = true;
+  }
   let openedGroup = false;
   const closeTourForms = (section) => {
     if ((section !== 'pageName' && document.querySelector('#pageForm')) ||
@@ -31,6 +37,7 @@ function showWelcomeGuide() {
     }
   };
   startWelcomeGuide({
+    startIndex: Number.isInteger(startIndex) ? startIndex : 0,
     prepareStep(section, target) {
       closeTourForms(section);
       if (section !== 'tools') closeGroup();
@@ -167,7 +174,7 @@ const seed = {
   language: 'en',
   privacy: false,
   wallpaper: null,
-  wallpaperByTheme: { dark: '/wallpaper/dark/10003.webp', light: '/wallpaper/light/10025.webp' },
+  wallpaperByTheme: { dark: '/wallpaper/custom/violet-mountain-night.webp', light: '/wallpaper/custom/arctic-water.jpg' },
   wallpaperMotionByTheme: { dark: false, light: false },
   wallpaperStyles: {
     dark: { primary: '#A8A8A8', boardColor: '#1B1C17', opacity: 50, blur: 16 },
@@ -334,7 +341,7 @@ if ((data.uiLayoutVersion || 0) < 2) {
   data.showWeather = false;
   data.showTodo = false;
   if (data.wallpaperByTheme?.dark === '/wallpaper/dark/10041.jpg')
-    data.wallpaperByTheme.dark = '/wallpaper/dark/10003.webp';
+    data.wallpaperByTheme.dark = '/wallpaper/custom/violet-mountain-night.webp';
   if (
     data.wallpaperStyles?.dark?.primary === '#429B65' &&
     data.wallpaperStyles.dark.boardColor === '#172B2A'
@@ -353,16 +360,38 @@ if ((data.uiLayoutVersion || 0) < 2) {
   localStorage.setItem('bookmarkWorkspace', JSON.stringify(data));
 }
 const save = () => localStorage.setItem('bookmarkWorkspace', JSON.stringify(data));
-const migrateWallpaperPath = (value) =>
-  typeof value === 'string' && value.startsWith('/wallpaper/')
-    ? value.replace(/\.jpg$/i, '.webp')
-    : value;
+const migrateWallpaperPath = (value, theme = data.theme) => {
+  if (typeof value !== 'string') return value;
+  const removed = value.match(/^\/?wallpaper\/(dark|light)\/\d+\.(?:jpg|webp)$/i);
+  if (removed) return removed[1].toLowerCase() === 'dark'
+    ? '/wallpaper/custom/violet-mountain-night.webp'
+    : '/wallpaper/custom/arctic-water.jpg';
+  if (value.startsWith('/wallpaper/custom/')) {
+    const retained = new Set([
+      'alpine-lake-at-dusk.webp', 'alpine-starlight.jpg', 'arctic-water.jpg',
+      'aurora-over-mountains.webp', 'black-sand-ripples.jpg', 'crimson-guardian.jpg',
+      'emerald-ribbons.jpg', 'forest-ferns.jpg', 'harbour-at-night.jpg',
+      'industrial-sunset.jpg', 'misty-forest.jpg', 'moonlit-mountains-illustration.jpg',
+      'mustang-under-red-lights.webp', 'red-veil.webp', 'sunset-silhouette.jpg',
+      'teal-ribbons.jpg', 'violet-mountain-night.webp', 'white-geometric-forms.jpg',
+      'winter-tree.jpg', 'abstract-celestial-figure.webp',
+    ]);
+    const name = value.split('/').pop();
+    if (retained.has(name)) return value;
+    const webp = name.replace(/\.jpg$/i, '.webp');
+    if (retained.has(webp)) return '/wallpaper/custom/' + webp;
+    return theme === 'dark'
+      ? '/wallpaper/custom/violet-mountain-night.webp'
+      : '/wallpaper/custom/arctic-water.jpg';
+  }
+  return value.startsWith('/wallpaper/') ? value.replace(/\.jpg$/i, '.webp') : value;
+};
 const originalWallpaperPath = data.wallpaper;
 let wallpaperPathsChanged = false;
 data.wallpaper = migrateWallpaperPath(data.wallpaper);
 wallpaperPathsChanged = data.wallpaper !== originalWallpaperPath;
 for (const [theme, path] of Object.entries(data.wallpaperByTheme || {})) {
-  const migrated = migrateWallpaperPath(path);
+  const migrated = migrateWallpaperPath(path, theme);
   if (migrated !== path) {
     data.wallpaperByTheme[theme] = migrated;
     wallpaperPathsChanged = true;
@@ -407,6 +436,7 @@ const iconPaths = {
   globe:
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 1 1 4.5 1.5c-.8 1-2.1 1.2-2.1 2.8M12 17h.01"/>',
+  info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9h.01"/>',
   close: '<path d="m6 6 12 12M18 6 6 18"/>',
   fullscreen:
     '<path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/>',
@@ -1202,6 +1232,7 @@ function bind() {
   const dock = document.querySelector('#bottomToolDock'),
     dockToggle = document.querySelector('#dockToggle');
   dockToggle.onclick = () => {
+    if (document.querySelector('.linknest-tour') && dock.classList.contains('dock-open')) return;
     const open = dock.classList.toggle('dock-open');
     dockToggle.innerHTML = icon(open ? 'chevronDown' : 'chevronUp');
     dockToggle.setAttribute('aria-expanded', String(open));
@@ -1209,7 +1240,7 @@ function bind() {
     dockToggle.title = open ? 'Hide tools' : 'Show tools';
   };
   dock.addEventListener('pointerleave', (event) => {
-    if (event.pointerType === 'mouse') {
+    if (event.pointerType === 'mouse' && !document.querySelector('.linknest-tour')) {
       dock.classList.remove('dock-open');
       dockToggle.innerHTML = icon('chevronUp');
       dockToggle.setAttribute('aria-expanded', 'false');
@@ -1217,6 +1248,9 @@ function bind() {
       dockToggle.title = 'Show tools';
     }
   });
+  if (document.querySelector('.linknest-tour') && dockToggle.getAttribute('aria-expanded') !== 'true') {
+    dockToggle.click();
+  }
   document.querySelectorAll('[data-favicon]').forEach((img) => {
     try {
       const faviconUrl = globalThis.chrome?.runtime?.getURL
@@ -1810,7 +1844,7 @@ function customizeModal() {
   }</div></section>`;
   modal(
     'Settings',
-    `<div class="settings-layout"><aside class="settings-nav"><strong>Settings</strong><button class="selected" data-settings-panel="general">${icon('settings')} General</button><button data-settings-panel="widgets">${icon('grid')} Widgets</button><button data-settings-panel="language">${icon('globe')} Language</button><button data-settings-panel="info">${icon('help')} Info</button></aside><div class="settings-content"><button class="settings-x" aria-label="Close">${icon('close')}</button><div class="settings-panel" id="settingsGeneralPanel"><h2>General Settings</h2><section class="settings-card"><h3>APPEARANCE</h3>${toggle('compactMode', 'Compact mode', 'Reduce spacing to show more bookmarks.', data.compactMode)}${toggle('groupTools', 'Group right-side tools', 'Keep Search and Settings visible, and group other tools.', data.groupTools)}${toggle('hideExtra', 'Hide extra bookmarks in long boards', 'Automatically collapse long bookmark lists.', data.hideExtra)}<label class="setting-row" id="visibleBeforeHideRow" ${data.hideExtra ? '' : 'hidden'}><span><strong>Visible bookmarks before hide</strong><small>Choose how many bookmarks are shown before hiding the rest.</small></span><select id="visibleBeforeHide"><option ${data.visibleBeforeHide === 5 ? 'selected' : ''}>5</option><option ${data.visibleBeforeHide === 10 ? 'selected' : ''}>10</option><option ${data.visibleBeforeHide === 15 ? 'selected' : ''}>15</option><option ${data.visibleBeforeHide === 20 ? 'selected' : ''}>20</option></select></label>${toggle('shortTitles', 'Shorten long titles', 'Show long bookmark titles on one line.', data.shortTitles)}</section><section class="settings-card"><h3>BEHAVIOR</h3>${toggle('openNewTab', 'Open links in new tab', 'Open bookmarks in a new browser tab.', data.openNewTab)}<div class="settings-row"><span><strong>Import bookmarks</strong><small>Bring bookmarks from this browser or an exported backup.</small></span><button id="settingsImportBookmarks">Import</button></div><div class="settings-row"><span><strong>Wallpaper</strong><small>Choose an image from this device. It stays in this browser.</small></span><div class="settings-actions"><button id="chooseWallpaper">Choose image</button><button id="openGallery">Gallery</button></div></div><div class="settings-row"><span><strong>Theme</strong><small>Choose the dashboard appearance.</small></span><select id="themeChoice"><option value="dark" ${data.theme === 'dark' ? 'selected' : ''}>Dark</option><option value="light" ${data.theme === 'light' ? 'selected' : ''}>Light</option></select></div></section></div><div class="settings-panel" id="settingsWidgetsPanel" hidden><h2>Widgets</h2>${widgetsSettings}</div><div class="settings-panel" id="settingsLanguagePanel" hidden><h2>Language</h2><section class="settings-card"><h3>DISPLAY LANGUAGE</h3><label class="setting-row"><span><strong>Language</strong><small>Choose the language used across LinkNest.</small></span><div class="language-picker"><button type="button" class="language-picker-trigger" id="languageChoice" aria-haspopup="listbox" aria-expanded="false"><img src="/flags/${data.language || 'en'}.svg" alt=""><span>${languages[data.language] || languages.en}</span>${icon('chevronDown')}</button><div class="language-picker-menu" id="languageOptions" role="listbox" hidden>${Object.entries(
+    `<div class="settings-layout"><aside class="settings-nav"><strong>Settings</strong><button class="selected" data-settings-panel="general">${icon('settings')} General</button><button data-settings-panel="widgets">${icon('grid')} Widgets</button><button data-settings-panel="language">${icon('globe')} Language</button><button data-settings-panel="info">${icon('info')} Info</button></aside><div class="settings-content"><button class="settings-x" aria-label="Close">${icon('close')}</button><div class="settings-panel" id="settingsGeneralPanel"><h2>General Settings</h2><section class="settings-card"><h3>APPEARANCE</h3>${toggle('compactMode', 'Compact mode', 'Reduce spacing to show more bookmarks.', data.compactMode)}${toggle('groupTools', 'Group right-side tools', 'Keep Search and Settings visible, and group other tools.', data.groupTools)}${toggle('hideExtra', 'Hide extra bookmarks in long boards', 'Automatically collapse long bookmark lists.', data.hideExtra)}<label class="setting-row" id="visibleBeforeHideRow" ${data.hideExtra ? '' : 'hidden'}><span><strong>Visible bookmarks before hide</strong><small>Choose how many bookmarks are shown before hiding the rest.</small></span><select id="visibleBeforeHide"><option ${data.visibleBeforeHide === 5 ? 'selected' : ''}>5</option><option ${data.visibleBeforeHide === 10 ? 'selected' : ''}>10</option><option ${data.visibleBeforeHide === 15 ? 'selected' : ''}>15</option><option ${data.visibleBeforeHide === 20 ? 'selected' : ''}>20</option></select></label>${toggle('shortTitles', 'Shorten long titles', 'Show long bookmark titles on one line.', data.shortTitles)}</section><section class="settings-card"><h3>BEHAVIOR</h3>${toggle('openNewTab', 'Open links in new tab', 'Open bookmarks in a new browser tab.', data.openNewTab)}<div class="settings-row"><span><strong>Import bookmarks</strong><small>Bring bookmarks from this browser or an exported backup.</small></span><button id="settingsImportBookmarks">Import</button></div><div class="settings-row"><span><strong>Wallpaper</strong><small>Choose an image from this device. It stays in this browser.</small></span><div class="settings-actions"><button id="chooseWallpaper">Choose image</button><button id="openGallery">Gallery</button></div></div><div class="settings-row"><span><strong>Theme</strong><small>Choose the dashboard appearance.</small></span><select id="themeChoice"><option value="dark" ${data.theme === 'dark' ? 'selected' : ''}>Dark</option><option value="light" ${data.theme === 'light' ? 'selected' : ''}>Light</option></select></div></section></div><div class="settings-panel" id="settingsWidgetsPanel" hidden><h2>Widgets</h2>${widgetsSettings}</div><div class="settings-panel" id="settingsLanguagePanel" hidden><h2>Language</h2><section class="settings-card"><h3>DISPLAY LANGUAGE</h3><label class="setting-row"><span><strong>Language</strong><small>Choose the language used across LinkNest.</small></span><div class="language-picker"><button type="button" class="language-picker-trigger" id="languageChoice" aria-haspopup="listbox" aria-expanded="false"><img src="/flags/${data.language || 'en'}.svg" alt=""><span>${languages[data.language] || languages.en}</span>${icon('chevronDown')}</button><div class="language-picker-menu" id="languageOptions" role="listbox" hidden>${Object.entries(
       languages,
     )
       .map(
@@ -1821,12 +1855,12 @@ function customizeModal() {
         '',
       )}</div></div></label></section></div><div class="settings-panel" id="settingsInfoPanel" hidden><section class="settings-card info-project-card"><div class="info-hero"><div><div class="info-project-mark">LinkNest</div><span>Personal bookmark workspace</span></div><span class="info-version">v${APP_VERSION}</span></div><p>Keep bookmarks organized across custom pages and boards. Personalize your workspace with widgets, wallpapers, and quick actions.</p><div class="info-detail-row"><strong>Project</strong><a href="https://github.com/MANAV-PATEL13/LinkNest-Bookmarks-Manager" target="_blank" rel="noreferrer">Open LinkNest repository <span aria-hidden="true">↗</span></a></div><div class="info-detail-row"><strong>Developer</strong><a href="https://github.com/MANAV-PATEL13" target="_blank" rel="noreferrer">Manav Patel</a></div></section><section class="settings-card"><h3>CONTACT</h3><div class="info-detail-row"><strong>Email</strong><a href="mailto:manavjpatel2006@gmail.com">manavjpatel2006@gmail.com</a></div><div class="info-detail-row"><strong>GitHub</strong><a href="https://github.com/MANAV-PATEL13" target="_blank" rel="noreferrer">@MANAV-PATEL13 <span aria-hidden="true">↗</span></a></div></section></div></div></div>`,
   );
-  const guideButton = document.createElement('button');
-  guideButton.type = 'button';
-  guideButton.className = 'guide-reopen';
-  guideButton.textContent = 'Open tutorial guide';
-  guideButton.onclick = showWelcomeGuide;
-  document.querySelector('#settingsInfoPanel').prepend(guideButton);
+  const helpNav = document.createElement('button');
+  helpNav.type = 'button';
+  helpNav.dataset.settingsPanel = 'help';
+  helpNav.innerHTML = icon('help') + ' Help &amp; Guide';
+  document.querySelector('[data-settings-panel="info"]').before(helpNav);
+  document.querySelector('.settings-content').append(createHelpGuidePanel({ esc, launchGuide: showWelcomeGuide }));
   document.querySelector('.settings-x').onclick = () => {
     document.querySelector('#modal').replaceChildren();
     activeSettingsPanel = 'general';
@@ -1846,6 +1880,8 @@ function customizeModal() {
           button.dataset.settingsPanel !== 'info';
         document.querySelector('#settingsLanguagePanel').hidden =
           button.dataset.settingsPanel !== 'language';
+        document.querySelector('#settingsHelpPanel').hidden =
+          button.dataset.settingsPanel !== 'help';
       }),
   );
   document.querySelector(`[data-settings-panel="${panelToRestore}"]`)?.click();
@@ -2170,7 +2206,7 @@ function pageOptionsModal(id) {
     document.querySelector('#cancelRemovePage').onclick = () => pageOptionsModal(id);
     document.querySelector('#confirmRemovePage').onclick = () => {
       if (data.pages.length < 2) return;
-      const fields = ['clockWidgetsByPage', 'widgetColumnByPage', 'widgetSizesByPage', 'canvasColumnOrder'];
+      const fields = ['clockWidgetsByPage', 'widgetColumnByPage', 'widgetSizesByPage', 'canvasColumnOrder', 'weatherHiddenBackgroundByPage', 'widgetHiddenBackgroundByPage', 'stopwatchRingColorByPage'];
       const lists = ['clockPages', 'weatherPages', 'timerPages', 'countdownPages', 'pinnedPageIds'];
       const entry = { pageData: page, boards: data.boards.filter((board) => board.page === id), fields: {}, lists: {} };
       for (const field of fields) {

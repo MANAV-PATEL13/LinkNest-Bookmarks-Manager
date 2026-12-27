@@ -4361,6 +4361,19 @@ body {
 #wallpaperMotionLayer > img {
   animation: wallpaper-drift 28s ease-in-out infinite alternate;
 }
+.wallpaper-card > video,
+.more-wallpaper-card > video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 7px;
+  pointer-events: none;
+}
+.more-wallpaper-card > video {
+  height: 100%;
+  border-radius: 0;
+}
 @keyframes wallpaper-drift {
   from {
     transform: scale(1.01);
@@ -7284,3 +7297,87 @@ body {
   color: white;
 }
 .page-confirm-actions .page-confirm-delete:hover { background: #922e2e; }
+
+/* Keep the floating toolbar readable over any wallpaper or theme. */
+.bottom-tool-dock {
+  --dock-bg: #20242b;
+  --dock-button: #343a44;
+  --dock-border: #626b79;
+  --dock-ink: #f4f6fa;
+  --dock-hover: #d3e5ff;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 7px 10px max(7px, env(safe-area-inset-bottom)) !important;
+}
+.bottom-tool-dock::before { display: none !important; }
+:root[data-group-tools='true'] .bottom-tool-dock .dock {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  padding: 0 !important;
+}
+.bottom-tool-dock .dock button,
+.bottom-tool-dock .dock-group > summary,
+.bottom-tool-dock .dock-peek {
+  color: var(--dock-ink) !important;
+  background: var(--dock-button) !important;
+  border: 1px solid var(--dock-border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+.bottom-tool-dock .dock button:hover,
+.bottom-tool-dock .dock-group > summary:hover,
+.bottom-tool-dock .dock-peek:hover {
+  color: #142033 !important;
+  background: var(--dock-hover) !important;
+  border-color: var(--dock-hover) !important;
+}
+:root[data-group-tools='true'] .bottom-tool-dock .dock button:not(:hover) {
+  background: var(--dock-button) !important;
+}
+.bottom-tool-dock :is(button, summary):focus-visible {
+  outline: 2px solid #b9d8ff !important;
+  outline-offset: 2px;
+}
+.bottom-tool-dock .dock-peek {
+  top: -32px;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 50% !important;
+  opacity: 1 !important;
+}
+.bottom-tool-dock .dock-peek,
+.bottom-tool-dock .dock-peek:hover,
+.bottom-tool-dock .dock-peek:focus-visible {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: #fff !important;
+}
+.bottom-tool-dock .dock-peek .ui-icon {
+  filter: drop-shadow(0 1px 2px #000c);
+}
+.bottom-tool-dock .dock-menu {
+  background: var(--dock-bg) !important;
+  border: 1px solid var(--dock-border) !important;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #0007;
+  padding: 6px;
+}
+@media (max-width: 560px) {
+  .bottom-tool-dock .dock > button,
+  .bottom-tool-dock .dock-group > summary {
+    width: clamp(26px, 7.3vw, 32px);
+    height: clamp(26px, 7.3vw, 32px);
+    flex-basis: clamp(26px, 7.3vw, 32px);
+  }
+}

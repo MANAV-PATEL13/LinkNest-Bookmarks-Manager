@@ -1,8 +1,55 @@
 import { createWallpaperMedia } from './wallpaper-media.js';
+import { setWidgetWallpaper } from './widget-contrast.js';
 
 export function createWallpaperFeatures({ data, save, render, icon, esc, modal }) {
+  function updateWallpaperInk(image, dimming = 22) {
+    setWidgetWallpaper(image, dimming);
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 32;
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+      ctx.drawImage(image, 0, 0, 32, 32);
+      const pixels = ctx.getImageData(0, 0, 32, 32).data;
+      let light = 0;
+      for (let i = 0; i < pixels.length; i += 4)
+        light += (pixels[i] * 0.2126 + pixels[i + 1] * 0.7152 + pixels[i + 2] * 0.0722);
+      const brightness = (light / (pixels.length / 4)) * (1 - dimming / 100) + 14 * dimming / 100;
+      document.body.dataset.wallpaperInk = brightness > 145 ? 'dark' : 'light';
+    } catch {
+      delete document.body.dataset.wallpaperInk;
+    }
+  }
   let liveWallpaperObjectUrl = null;
   let liveWallpaperApplyToken = 0;
+  const isLiveSelected = (theme, file) =>
+    !!data.wallpaperMotionByTheme?.[theme] && data.bundledLiveByTheme?.[theme] === file;
+  const liveCardMedia = (item) =>
+    `<video src="/${item.file}#t=0.1" preload="metadata" muted playsinline aria-hidden="true"></video>`;
+  function selectGalleryWallpaper(item, theme, live = false) {
+    data.wallpaperByTheme ??= {};
+    data.wallpaperMotionByTheme ??= {};
+    data.bundledLiveByTheme ??= {};
+    data.wallpaperMotionByTheme[theme] = live;
+    if (live) data.bundledLiveByTheme[theme] = item.file;
+    else {
+      delete data.bundledLiveByTheme[theme];
+      data.wallpaperByTheme[theme] = `/${item.file}`;
+      if (theme === data.theme) data.wallpaper = `/${item.file}`;
+    }
+    const style = item.style;
+    if (style) {
+      data.wallpaperStyles ??= {};
+      data.wallpaperStyles[theme] = {
+        primary: style.primary,
+        boardColor: style.boardBackgroundColor,
+        opacity: Math.round(style.boardBackgroundOpacity * 100),
+        blur: style.boardBackdropBlur,
+      };
+    }
+    save();
+    applyWallpaper();
+    render();
+  }
   async function wallpaperGallery() {
     data.wallpaper = data.wallpaperByTheme?.[data.theme] || data.wallpaper;
     let showAll = false;
@@ -12,6 +59,17 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
         grid = document.querySelector('#wallpaperGrid');
       if (!grid) return;
       document.querySelector('#starterWallpaperCount').textContent = items.length;
+      const liveItems = catalog.liveWallpapers || [];
+      const liveGrid = document.querySelector('#liveWallpaperGrid');
+      liveGrid.innerHTML = liveItems.map((item, index) =>
+        `<button class="wallpaper-card ${isLiveSelected(data.theme, item.file) ? 'selected' : ''}" data-live-index="${index}" title="${esc(item.label)}">${liveCardMedia(item)}<span>${esc(item.label)} · Live</span></button>`
+      ).join('');
+      liveGrid.querySelectorAll('[data-live-index]').forEach((card) => {
+        card.onclick = () => {
+          selectGalleryWallpaper(liveItems[Number(card.dataset.liveIndex)], data.theme, true);
+          wallpaperGallery();
+        };
+      });
       const current = data.wallpaperByTheme?.[data.theme] || data.wallpaper;
       const userImages = [
         ...new Set(
@@ -45,7 +103,7 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
         (btn) =>
           (btn.onclick = () => {
             const fallback =
-              data.theme === 'dark' ? '/wallpaper/dark/10003.webp' : '/wallpaper/light/10025.webp';
+              data.theme === 'dark' ? '/wallpaper/custom/violet-mountain-night.webp' : '/wallpaper/custom/arctic-water.jpg';
             data.wallpaperByTheme[data.theme] = fallback;
             data.wallpaper = fallback;
             save();
@@ -58,30 +116,13 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       grid.innerHTML = visible
         .map(
           (w) =>
-            `<button class="wallpaper-card ${current === `/${w.file}` ? 'selected' : ''}" data-wallpaper="/${w.file}" title="${esc(w.label)}"><img src="/${w.file}" loading="lazy" alt=""><span>${esc(w.label)}</span></button>`,
+            `<button class="wallpaper-card ${!data.wallpaperMotionByTheme?.[data.theme] && current === `/${w.file}` ? 'selected' : ''}" data-wallpaper="/${w.file}" title="${esc(w.label)}"><img src="/${w.file}" loading="lazy" alt=""><span>${esc(w.label)}</span></button>`,
         )
         .join('');
       grid.querySelectorAll('[data-wallpaper]').forEach(
         (card) =>
           (card.onclick = () => {
-            data.wallpaper = card.dataset.wallpaper;
-            data.wallpaperByTheme = data.wallpaperByTheme || {};
-            data.wallpaperByTheme[data.theme] = data.wallpaper;
-            data.wallpaperMotionByTheme = data.wallpaperMotionByTheme || {};
-            data.wallpaperMotionByTheme[data.theme] = false;
-            const style = items.find((w) => `/${w.file}` === data.wallpaper)?.style;
-            if (style) {
-              data.wallpaperStyles = data.wallpaperStyles || {};
-              data.wallpaperStyles[data.theme] = {
-                primary: style.primary,
-                boardColor: style.boardBackgroundColor,
-                opacity: Math.round(style.boardBackgroundOpacity * 100),
-                blur: style.boardBackdropBlur,
-              };
-            }
-            save();
-            applyWallpaper();
-            render();
+            selectGalleryWallpaper(items.find((item) => `/${item.file}` === card.dataset.wallpaper), data.theme);
             wallpaperGallery();
           }),
       );
@@ -91,7 +132,7 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
     };
     modal(
       'Wallpaper',
-      `<div class="wallpaper-panel"><div class="wallpaper-panel-head"><h3>Style</h3><div class="wallpaper-theme-toggle"><button data-gallery-theme="dark" class="${data.theme === 'dark' ? 'active' : ''}">Dark</button><button data-gallery-theme="light" class="${data.theme === 'light' ? 'active' : ''}">Light</button></div></div><div class="wallpaper-panel-scroll"><details class="wallpaper-section" open><summary>Your Wallpapers <span id="yourWallpaperCount">0</span></summary><div class="your-wallpaper-items" id="yourWallpaperItems"></div></details><details class="wallpaper-section" open><summary>Starter Wallpapers <span id="starterWallpaperCount">${data.wallpaperCatalogCount || 27}</span></summary><div class="wallpaper-grid" id="wallpaperGrid"><p class="muted">Loading wallpapers...</p></div></details></div><div class="wallpaper-panel-footer"><button id="adjustWallpaperStyle">Adjust style</button><button id="wallpaperUpload">Upload Wallpaper</button><button id="wallpaperLiveUpload">Upload Live Wallpaper</button>${data.wallpaperMotionByTheme?.[data.theme] ? `<button id="removeLiveWallpaper">Remove Live Wallpaper</button>` : ``}<button id="wallpaperMore">More Wallpapers</button></div></div>`,
+      `<div class="wallpaper-panel"><div class="wallpaper-panel-head"><h3>Style</h3><div class="wallpaper-theme-toggle"><button data-gallery-theme="dark" class="${data.theme === 'dark' ? 'active' : ''}">Dark</button><button data-gallery-theme="light" class="${data.theme === 'light' ? 'active' : ''}">Light</button></div></div><div class="wallpaper-panel-scroll"><details class="wallpaper-section" open><summary>Your Wallpapers <span id="yourWallpaperCount">0</span></summary><div class="your-wallpaper-items" id="yourWallpaperItems"></div></details><details class="wallpaper-section" open><summary>Live Wallpapers</summary><div class="wallpaper-grid" id="liveWallpaperGrid"></div></details><details class="wallpaper-section" open><summary>Starter Wallpapers <span id="starterWallpaperCount">${data.wallpaperCatalogCount || 27}</span></summary><div class="wallpaper-grid" id="wallpaperGrid"><p class="muted">Loading wallpapers...</p></div></details></div><div class="wallpaper-panel-footer"><button id="adjustWallpaperStyle">Adjust style</button><button id="wallpaperUpload">Upload Wallpaper</button><button id="wallpaperLiveUpload">Upload Live Wallpaper</button>${data.wallpaperMotionByTheme?.[data.theme] ? `<button id="removeLiveWallpaper">Remove Live Wallpaper</button>` : ``}<button id="wallpaperMore">More Wallpapers</button></div></div>`,
     );
     document.querySelectorAll('[data-gallery-theme]').forEach(
       (btn) =>
@@ -111,6 +152,7 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       document.querySelector('#liveWallpaperFile').click();
     document.querySelector('#removeLiveWallpaper')?.addEventListener('click', () => {
       data.wallpaperMotionByTheme[data.theme] = false;
+      if (data.bundledLiveByTheme) delete data.bundledLiveByTheme[data.theme];
       save();
       applyWallpaper();
       render();
@@ -128,30 +170,12 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       themeFilter = 'Both',
       sortMode = 'Recent',
       query = '';
-    const featured = ['10000', '10001', '10002', '10003', '10004', '10005', '10008', '10025'];
+    const featured = ['violet-mountain-night', 'mustang-under-red-lights', 'aurora-over-mountains', 'alpine-starlight'];
     const tags = {
-      Cars: ['10001', '10002', '10015', '10026'],
-      Anime: ['10005', '10007', '10013', '10020', '10024', '10028', '10031'],
-      Ethereal: [
-        '10000',
-        '10003',
-        '10009',
-        '10011',
-        '10013',
-        '10014',
-        '10016',
-        '10017',
-        '10021',
-        '10022',
-        '10024',
-        '10025',
-        '10027',
-        '10029',
-        '10030',
-        '10032',
-        '10033',
-      ],
-      Space: ['10005', '10007', '10008', '10010', '10012', '10019', '10023', '10041'],
+      Cars: ['mustang-under-red-lights'],
+      Cities: ['harbour-at-night', 'industrial-sunset'],
+      Nature: ['alpine-lake-at-dusk', 'aurora-over-mountains', 'alpine-starlight', 'arctic-water', 'black-sand-ripples', 'forest-ferns', 'misty-forest', 'winter-tree', 'sunset-silhouette', 'violet-mountain-night'],
+      Art: ['abstract-celestial-figure', 'red-veil', 'crimson-guardian', 'moonlit-mountains-illustration', 'emerald-ribbons', 'teal-ribbons', 'white-geometric-forms'],
     };
     let catalog;
     try {
@@ -160,11 +184,13 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       return;
     }
     const all = Object.entries(catalog.themes).flatMap(([theme, items]) =>
-      items.map((item) => ({ ...item, theme, id: (item.file.match(/\d+/) || [''])[0] })),
+      [...items, ...(catalog.liveWallpapers || []).map((item) => ({ ...item, live: true }))].map(
+        (item, order) => ({ ...item, theme, order, id: item.live ? item.id : item.file.split('/').pop().replace(/\.(webp|jpg)$/i, '') }),
+      ),
     );
     modal(
       'More Wallpapers',
-      `<div class="more-wallpapers"><header class="more-wallpapers-head"><h2>More Wallpapers</h2><label class="wallpaper-search"><span>${icon('search')}</span><input id="wallpaperSearch" placeholder="Search here"></label><div class="more-wallpapers-tools"><button id="wallpaperFullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">${icon('fullscreen')}</button><button id="wallpaperClose" title="Close" aria-label="Close">${icon('close')}</button></div></header><div class="more-wallpapers-filters"><nav class="wallpaper-categories">${['All', 'Featured', 'Cars', 'Anime', 'Ethereal', 'Space'].map((name) => `<button data-category="${name}" class="${name === category ? 'active' : ''}">${name}</button>`).join('')}</nav><div class="wallpaper-filter-right"><div class="wallpaper-mode">${['Both', 'Dark', 'Light'].map((name) => `<button data-theme-filter="${name}" class="${name === themeFilter ? 'active' : ''}">${name}</button>`).join('')}</div><select id="wallpaperSort" aria-label="Sort wallpapers"><option>Recent</option><option>Oldest</option><option>Name</option></select></div></div><div class="more-wallpapers-grid" id="moreWallpaperGrid"></div></div>`,
+      `<div class="more-wallpapers"><header class="more-wallpapers-head"><h2>More Wallpapers</h2><label class="wallpaper-search"><span>${icon('search')}</span><input id="wallpaperSearch" placeholder="Search here"></label><div class="more-wallpapers-tools"><button id="wallpaperFullscreen" title="Toggle fullscreen" aria-label="Toggle fullscreen">${icon('fullscreen')}</button><button id="wallpaperClose" title="Close" aria-label="Close">${icon('close')}</button></div></header><div class="more-wallpapers-filters"><nav class="wallpaper-categories">${['All', 'Featured', 'Live', 'Cars', 'Cities', 'Nature', 'Art'].map((name) => `<button data-category="${name}" class="${name === category ? 'active' : ''}">${name}</button>`).join('')}</nav><div class="wallpaper-filter-right"><div class="wallpaper-mode">${['Both', 'Dark', 'Light'].map((name) => `<button data-theme-filter="${name}" class="${name === themeFilter ? 'active' : ''}">${name}</button>`).join('')}</div><select id="wallpaperSort" aria-label="Sort wallpapers"><option>Recent</option><option>Oldest</option><option>Name</option></select></div></div><div class="more-wallpapers-grid" id="moreWallpaperGrid"></div></div>`,
     );
     const grid = document.querySelector('#moreWallpaperGrid');
     const draw = () => {
@@ -173,16 +199,25 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
           (themeFilter === 'Both' || item.theme === themeFilter.toLowerCase()) &&
           (!query || item.label.toLowerCase().includes(query.toLowerCase())),
       );
-      if (category === 'Featured') items = items.filter((item) => featured.includes(item.id));
+      if (themeFilter === 'Both') {
+        const unique = new Map();
+        for (const item of items) {
+          const existing = unique.get(item.file);
+          if (!existing || item.theme === data.theme) unique.set(item.file, item);
+        }
+        items = [...unique.values()];
+      }
+      if (category === 'Live') items = items.filter((item) => item.live);
+      else if (category === 'Featured') items = items.filter((item) => featured.includes(item.id));
       else if (tags[category]) items = items.filter((item) => tags[category].includes(item.id));
-      if (sortMode === 'Recent') items.sort((a, b) => Number(b.id) - Number(a.id));
-      else if (sortMode === 'Oldest') items.sort((a, b) => Number(a.id) - Number(b.id));
+      if (sortMode === 'Recent') items.sort((a, b) => b.order - a.order);
+      else if (sortMode === 'Oldest') items.sort((a, b) => a.order - b.order);
       else items.sort((a, b) => a.label.localeCompare(b.label));
       grid.innerHTML = items.length
         ? items
             .map(
               (item) =>
-                `<button class="more-wallpaper-card ${data.wallpaperByTheme?.[item.theme] === `/${item.file}` ? 'selected' : ''}" data-wallpaper="/${item.file}" data-wallpaper-theme="${item.theme}" title="${esc(item.label)}"><img src="/${item.file}" loading="lazy" alt=""><span>${esc(item.label)}</span></button>`,
+                `<button class="more-wallpaper-card ${(item.live ? isLiveSelected(item.theme, item.file) : !data.wallpaperMotionByTheme?.[item.theme] && data.wallpaperByTheme?.[item.theme] === `/${item.file}`) ? 'selected' : ''}" data-wallpaper="/${item.file}" data-wallpaper-theme="${item.theme}" title="${esc(item.label)}">${item.live ? liveCardMedia(item) : `<img src="/${item.file}" loading="lazy" alt="">`}<span>${esc(item.label)}${item.live ? " · Live" : ""}</span></button>`,
             )
             .join('')
         : '<p class="wallpaper-empty">No wallpapers match these filters.</p>';
@@ -190,27 +225,11 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
         (card) =>
           (card.onclick = () => {
             const selectedTheme = card.dataset.wallpaperTheme;
-            data.wallpaperByTheme = data.wallpaperByTheme || {};
-            data.wallpaperByTheme[selectedTheme] = card.dataset.wallpaper;
-            data.wallpaperMotionByTheme = data.wallpaperMotionByTheme || {};
-            data.wallpaperMotionByTheme[selectedTheme] = false;
-            if (selectedTheme === data.theme) data.wallpaper = card.dataset.wallpaper;
-            const selected = catalog.themes[selectedTheme].find(
-                (item) => `/${item.file}` === card.dataset.wallpaper,
-              ),
-              style = selected?.style;
-            if (style) {
-              data.wallpaperStyles = data.wallpaperStyles || {};
-              data.wallpaperStyles[selectedTheme] = {
-                primary: style.primary,
-                boardColor: style.boardBackgroundColor,
-                opacity: Math.round(style.boardBackgroundOpacity * 100),
-                blur: style.boardBackdropBlur,
-              };
-            }
-            save();
-            applyWallpaper();
-            render();
+            const selected = [...catalog.themes[selectedTheme], ...(catalog.liveWallpapers || [])].find(
+              (item) => `/${item.file}` === card.dataset.wallpaper,
+            );
+            if (!selected) return;
+            selectGalleryWallpaper(selected, selectedTheme, selected.file.startsWith('wallpaper/live/'));
             moreWallpapersModal();
           }),
       );
@@ -357,6 +376,7 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       await storeLiveWallpaper(theme, file);
       data.wallpaperMotionByTheme = data.wallpaperMotionByTheme || {};
       data.wallpaperMotionByTheme[theme] = true;
+      if (data.bundledLiveByTheme) delete data.bundledLiveByTheme[theme];
       data.wallpaperByTheme = data.wallpaperByTheme || {};
       data.wallpaperByTheme[theme] = null;
       let palette = null;
@@ -453,6 +473,8 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       theme = data.theme;
     let layer = document.querySelector('#wallpaperMotionLayer');
     if (data.wallpaperMotionByTheme?.[theme]) {
+      setWidgetWallpaper(null);
+      delete document.body.dataset.wallpaperInk;
       document.body.style.backgroundColor = 'transparent';
       document.body.style.backgroundImage =
         'linear-gradient(rgba(12,14,15,.25),rgba(12,14,15,.25))';
@@ -460,9 +482,10 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       document.body.style.backgroundPosition = 'center';
       document.body.style.backgroundAttachment = 'fixed';
       try {
-        const blob = await readLiveWallpaper(theme);
+        const bundled = data.bundledLiveByTheme?.[theme];
+        const blob = bundled ? null : await readLiveWallpaper(theme);
         if (token !== liveWallpaperApplyToken) return;
-        if (!blob) throw Error('Wallpaper media is missing');
+        if (!bundled && !blob) throw Error('Wallpaper media is missing');
         if (!layer) {
           layer = document.createElement('div');
           layer.id = 'wallpaperMotionLayer';
@@ -470,8 +493,8 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
           document.body.prepend(layer);
         }
         if (liveWallpaperObjectUrl) URL.revokeObjectURL(liveWallpaperObjectUrl);
-        liveWallpaperObjectUrl = URL.createObjectURL(blob);
-        const media = blob.type.startsWith('video/')
+        liveWallpaperObjectUrl = bundled ? null : URL.createObjectURL(blob);
+        const media = bundled || blob.type.startsWith('video/')
           ? document.createElement('video')
           : document.createElement('img');
         if (media instanceof HTMLVideoElement) {
@@ -481,7 +504,16 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
           media.playsInline = true;
           media.preload = 'auto';
         }
-        media.src = liveWallpaperObjectUrl;
+        media.src = bundled ? `/${bundled}` : liveWallpaperObjectUrl;
+        media.addEventListener(media instanceof HTMLVideoElement ? 'loadeddata' : 'load', () => {
+          if (token === liveWallpaperApplyToken) updateWallpaperInk(media, 22);
+        }, { once: true });
+        media.addEventListener('error', () => {
+          if (token !== liveWallpaperApplyToken) return;
+          data.wallpaperMotionByTheme[theme] = false;
+          save();
+          applyWallpaper();
+        }, { once: true });
         layer.replaceChildren(media);
         if (media instanceof HTMLVideoElement) media.play().catch(() => {});
         return;
@@ -499,14 +531,14 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       liveWallpaperObjectUrl = null;
     }
     const defaultWallpaper =
-      theme === 'dark' ? '/wallpaper/dark/10003.webp' : '/wallpaper/light/10025.webp';
+      theme === 'dark' ? '/wallpaper/custom/violet-mountain-night.webp' : '/wallpaper/custom/arctic-water.jpg';
     let wallpaper = data.wallpaperByTheme?.[theme] || data.wallpaper || defaultWallpaper;
     const wallpaperLoaded = await new Promise((resolve) => {
       const image = new Image();
-      image.onload = () => resolve(true);
-      image.onerror = () => resolve(false);
+      image.onload = () => resolve(image);
+      image.onerror = () => resolve(null);
       image.src = wallpaper;
-      if (image.complete) resolve(image.naturalWidth > 0);
+      if (image.complete) resolve(image.naturalWidth > 0 ? image : null);
     });
     if (token !== liveWallpaperApplyToken) return;
     if (!wallpaperLoaded) {
@@ -514,12 +546,18 @@ export function createWallpaperFeatures({ data, save, render, icon, esc, modal }
       data.wallpaperByTheme ??= {};
       data.wallpaperByTheme[theme] = defaultWallpaper;
       data.wallpaper = defaultWallpaper;
+      const fallback = new Image();
+      fallback.onload = () => {
+        if (token === liveWallpaperApplyToken) updateWallpaperInk(fallback, data.wallpaperStyles?.[theme]?.dimming ?? 22);
+      };
+      fallback.src = defaultWallpaper;
       try {
         save();
       } catch {
         // The built-in wallpaper still renders if browser storage is full.
       }
     }
+    if (wallpaperLoaded) updateWallpaperInk(wallpaperLoaded, data.wallpaperStyles?.[theme]?.dimming ?? 22);
     document.body.style.backgroundColor = '';
     document.body.style.backgroundImage = `linear-gradient(rgba(12,14,15,var(--wallpaper-dimming,.22)),rgba(12,14,15,var(--wallpaper-dimming,.22))),url("${wallpaper}")`;
     document.body.style.backgroundSize = 'cover,cover';

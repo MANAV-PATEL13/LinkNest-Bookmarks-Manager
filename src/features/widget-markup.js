@@ -30,12 +30,31 @@ export function createWidgetMarkup({ data, icon, esc }) {
       : '';
   }
   function withWidgetResize(markup, type) {
+    if (type === 'stopwatch' && markup.includes('stopwatch-style-ring')) {
+      const saved = data.stopwatchRingColorByPage?.[data.activePage];
+      const color = /^#[0-9a-f]{6}$/i.test(saved || '') ? saved : '';
+      if (color) markup = markup.replace('<article style="', '<article style="--ring-color:' + color + ';');
+      markup = markup.replace('</article>',
+        `<label class="ring-color-control" title="Ring color"><input type="color" data-ring-color aria-label="Stopwatch ring color" value="${color || '#72a7ff'}"></label><button type="button" class="ring-color-reset" data-ring-color-reset title="Reset ring color" aria-label="Reset ring color">↺</button></article>`);
+    }
+    if (type === 'timer' || type === 'stopwatch') {
+      const hidden = Boolean(data.widgetHiddenBackgroundByPage?.[data.activePage]?.[type]);
+      if (hidden) markup = markup.replace('page-widget ', 'page-widget widget-no-background ');
+      markup = markup.replace('</article>',
+        `<button type="button" class="widget-appearance" data-widget-appearance="${type}" aria-label="${hidden ? 'Show' : 'Hide'} ${type} background" title="${hidden ? 'Show' : 'Hide'} background" aria-pressed="${hidden}">${icon('eye')}</button></article>`);
+    }
+    if (type === 'weather') {
+      const hidden = Boolean(data.weatherHiddenBackgroundByPage?.[data.activePage]);
+      if (hidden) markup = markup.replace('weather-board-widget"', 'weather-board-widget weather-no-background"');
+      markup = markup.replace('<div class="weather-board-header">',
+        `<button type="button" class="weather-appearance" data-weather-appearance aria-label="${hidden ? 'Show' : 'Hide'} weather background" title="${hidden ? 'Show' : 'Hide'} background" aria-pressed="${hidden}">${icon('eye')}</button><div class="weather-board-header">`);
+    }
     if (type.startsWith('clock')) {
       const clock = (data.clockWidgetsByPage?.[data.activePage] || []).find((item) => item.id === type);
       const color = /^#[0-9a-f]{6}$/i.test(clock?.textColor || '') ? clock.textColor : '';
       if (color) markup = markup.replace('<article style="', '<article style="--clock-text:' + color + ';');
       markup = markup.replace('<div class="clock-board-header">',
-        '<label class="clock-color-control" title="Clock text color"><input type="color" data-clock-color aria-label="Clock text color" value="' + (color || (clock?.hideBackground ? '#28231f' : '#ffffff')) + '"></label><button type="button" class="clock-color-reset" data-clock-color-reset title="Reset clock text color" aria-label="Reset clock text color">↺</button><div class="clock-board-header">');
+        '<label class="clock-color-control" title="Clock text color"><input type="color" data-clock-color aria-label="Clock text color" value="' + (color || '#ffffff') + '"></label><button type="button" class="clock-color-reset" data-clock-color-reset title="Reset clock text color" aria-label="Reset clock text color">↺</button><div class="clock-board-header">');
     }
     const remove = markup.match(/<button type="button" class="widget-remove"[^>]*>.*?<\/button>/)?.[0];
     if (remove) markup = markup.replace(remove, '').replace('</article>', remove + '</article>');

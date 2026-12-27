@@ -28,10 +28,10 @@ body:has(.linknest-tour) .bottom-tool-dock.dock-open .dock > *{opacity:1!importa
 .board-grid .page-widget:hover .widget-remove,.board-grid .page-widget:focus-within .widget-remove,.board-grid .page-widget .widget-remove.tour-target{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 .board-grid .clock-board-widget .clock-appearance{right:34px}
 .board-grid .weather-board-widget .weather-edit{margin-right:30px}
-.board-grid .clock-board-widget.clock-no-background{color:#28231f}
+.board-grid .clock-board-widget.clock-no-background{color:#fff}
 .board-grid .clock-board-widget[style*="--clock-text"]{color:var(--clock-text)}
 .board-grid .clock-board-widget .clock-board-time,.board-grid .clock-board-widget .clock-board-date{color:inherit}
-.board-grid .clock-board-widget.clock-no-background .clock-board-readout{text-shadow:0 0 3px #ffffffb3}
+.board-grid .clock-board-widget.clock-no-background .clock-board-readout{text-shadow:0 1px 3px #000c,0 0 10px #0007}
 .board-grid .clock-board-widget[style*="--clock-text"] .clock-flip{color:var(--clock-text)}
 .page-options-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .page-options-list strong{width:100%}
@@ -44,3 +44,17 @@ body:has(.linknest-tour) .bottom-tool-dock.dock-open .dock > *{opacity:1!importa
 @media (hover:none){.clock-color-control,.clock-color-reset{opacity:1;visibility:visible}}
 @media (hover:none){.board-grid .page-widget .widget-remove{opacity:1;visibility:visible;pointer-events:auto}}
 .guide-reopen{margin-bottom:14px;padding:10px 16px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);cursor:pointer}
+.help-guide-panel [hidden],.help-guide-panel[hidden]{display:none!important}
+.help-search{display:grid;gap:7px;color:#ccc;margin-bottom:14px}
+.help-search input{width:100%;box-sizing:border-box;border:1px solid #494949;border-radius:10px;padding:11px 13px;background:#242424;color:#f3f3f3;font:inherit}
+.help-start{border:1px solid #555;border-radius:9px;background:#303030;color:#fff;padding:10px 14px;margin-bottom:20px;cursor:pointer}
+.help-step-list,.help-faq-list{display:grid;gap:8px}
+.help-step{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;border:1px solid #3a3a3a;border-radius:10px;background:#252525;color:#eee;padding:11px;cursor:pointer}
+.help-step:hover,.help-start:hover{background:#343434}
+.help-number{display:grid;place-items:center;flex:0 0 26px;height:26px;border-radius:8px;background:#383838;color:#ddd;font-size:12px}
+.help-step strong,.help-step small{display:block}
+.help-step small,.help-faq p,.help-empty{color:#bbb;font-size:13px;line-height:1.5;margin-top:4px}
+.help-faq{border:1px solid #3a3a3a;border-radius:10px;padding:11px 13px;background:#252525}
+.help-faq summary{cursor:pointer;font-weight:600;color:#eee}
+.help-faq p{margin-bottom:0}
+.help-guide-panel :focus-visible{outline:2px solid #e6b58b;outline-offset:2px}

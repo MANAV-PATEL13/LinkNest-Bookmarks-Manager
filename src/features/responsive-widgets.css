@@ -1,0 +1,238 @@
+.board-grid .page-widget.clock-board-widget,
+.board-grid .page-widget.weather-board-widget {
+  --widget-scale: 1;
+}
+
+.board-grid .clock-board-widget:not(.clock-style-analog):not(.clock-style-flip) .clock-board-content {
+  width: 100%;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: clamp(4px, calc(9px * var(--widget-scale)), 18px);
+}
+.board-grid .clock-board-widget .clock-board-readout {
+  min-width: 0;
+  max-width: 100%;
+}
+.board-grid .clock-board-widget:not(.clock-style-analog):not(.clock-style-flip) .clock-board-time {
+  font-size: clamp(15px, min(22cqw, calc(60px * var(--widget-scale))), 120px) !important;
+  white-space: nowrap;
+  line-height: 1.08;
+}
+.board-grid .clock-board-widget .clock-board-date {
+  font-size: clamp(9px, min(7cqw, calc(17px * var(--widget-scale))), 30px) !important;
+  line-height: 1.25;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.board-grid .weather-board-widget {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: clamp(2px, calc(4px * var(--widget-scale)), 8px) !important;
+  min-height: min-content !important;
+  box-sizing: border-box;
+}
+.board-grid .weather-board-widget .weather-board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+}
+.board-grid .weather-board-widget .weather-board-current {
+  display: flex;
+  align-items: center;
+  gap: clamp(5px, calc(10px * var(--widget-scale)), 20px) !important;
+  padding: clamp(3px, calc(9px * var(--widget-scale)), 18px) 0 2px !important;
+}
+.board-grid .weather-board-widget .weather-temp {
+  font-size: clamp(20px, min(22cqw, calc(38px * var(--widget-scale))), 76px) !important;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.board-grid .weather-board-widget .weather-icon {
+  font-size: clamp(19px, min(17cqw, calc(30px * var(--widget-scale))), 60px) !important;
+  line-height: 1;
+}
+.board-grid .weather-board-widget .weather-condition,
+.board-grid .weather-board-widget .weather-range {
+  font-size: clamp(9px, min(6cqw, calc(12px * var(--widget-scale))), 20px) !important;
+  line-height: 1.3;
+}
+.board-grid .weather-board-widget .weather-credit {
+  position: static !important;
+  align-self: flex-end;
+  margin-top: auto !important;
+  padding-top: 3px;
+  font-size: clamp(8px, calc(10px * var(--widget-scale)), 15px) !important;
+}
+.board-grid .widget-compact.weather-board-widget .weather-board-header {
+  padding-bottom: 3px !important;
+}
+.board-grid .widget-compact.clock-board-widget .clock-board-date {
+  margin-top: 2px;
+}
+.weather-appearance {
+  position: absolute;
+  top: 6px;
+  right: 30px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text);
+  opacity: 0;
+  cursor: pointer;
+}
+.weather-appearance .ui-icon { width: 17px; height: 17px; }
+.weather-board-widget:hover .weather-appearance,
+.weather-board-widget:focus-within .weather-appearance { opacity: .75; }
+.weather-board-widget .weather-appearance:hover { opacity: 1; background: var(--panel); }
+.board-grid .weather-board-widget .weather-edit { margin-right: 60px !important; }
+.board-grid .weather-board-widget.weather-no-background {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: #fff;
+  text-shadow: 0 1px 3px #000c, 0 0 10px #0007;
+}
+@media (hover: none) {
+  .weather-appearance { opacity: .75; }
+}
+
+/* Transparent widgets share the same ink and shadow across their labels and values. */
+body { --wallpaper-ink: #fff; --wallpaper-ink-shadow: 0 1px 3px #0009; }
+body[data-wallpaper-ink="dark"] {
+  --wallpaper-ink: #211b13;
+  --wallpaper-ink-shadow: 0 1px 2px #ffffff75;
+}
+body[data-wallpaper-ink="light"] {
+  --wallpaper-ink: #fff;
+  --wallpaper-ink-shadow: 0 1px 3px #0009;
+}
+.board-grid .page-widget[data-local-ink="dark"] {
+  --wallpaper-ink: #211b13;
+  --wallpaper-ink-shadow: 0 1px 2px #ffffff75;
+}
+.board-grid .page-widget[data-local-ink="light"] {
+  --wallpaper-ink: #fff;
+  --wallpaper-ink-shadow: 0 1px 3px #0009;
+}
+.board-grid .clock-board-widget[data-local-ink]:not([style*="--clock-text"]) {
+  color: var(--wallpaper-ink) !important;
+  text-shadow: var(--wallpaper-ink-shadow);
+}
+.board-grid .clock-board-widget[data-local-ink]:not([style*="--clock-text"])
+  :is(.clock-board-time, .clock-board-date) {
+  color: inherit !important;
+  text-shadow: inherit;
+}
+.board-grid .page-widget:is(.clock-no-background, .weather-no-background, .widget-no-background) {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  color: var(--wallpaper-ink) !important;
+  text-shadow: var(--wallpaper-ink-shadow) !important;
+}
+.board-grid .clock-no-background[style*="--clock-text"] {
+  color: var(--clock-text) !important;
+}
+.board-grid .page-widget:is(.clock-no-background, .weather-no-background, .widget-no-background)
+  :is(.clock-board-time, .clock-board-date, .weather-city, .weather-temp, .weather-condition,
+    .weather-range, .weather-credit, .stopwatch-time, .stopwatch-caption, .countdown-readout,
+    .countdown-duration, .stopwatch-header small, .countdown-header small) {
+  color: inherit !important;
+  text-shadow: inherit;
+}
+.board-grid .weather-no-background .weather-board-header {
+  border-bottom-color: color-mix(in srgb, var(--wallpaper-ink) 18%, transparent);
+}
+.board-grid .weather-no-background .weather-credit { opacity: .8; }
+.widget-appearance {
+  position: absolute;
+  top: 6px;
+  right: 30px;
+  z-index: 5;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 5px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  cursor: pointer;
+}
+.widget-appearance .ui-icon { width: 17px; height: 17px; }
+.page-widget:hover .widget-appearance,
+.page-widget:focus-within .widget-appearance { opacity: .75; }
+.widget-appearance:hover { opacity: 1 !important; background: var(--panel); }
+@media (hover: none) { .widget-appearance { opacity: .75; } }
+
+.board-grid .clock-board-widget[data-local-ink] :is(.clock-appearance, .clock-color-reset, .widget-remove),
+.board-grid .weather-board-widget[data-local-ink] :is(.weather-appearance, .weather-edit) {
+  color: var(--wallpaper-ink);
+}
+.board-grid .clock-board-widget[data-local-ink] .clock-color-control input {
+  border-color: color-mix(in srgb, var(--wallpaper-ink) 30%, transparent);
+}
+.board-grid .clock-board-widget[data-local-ink] .clock-board-content {
+  min-height: 0;
+}
+.board-grid .stopwatch-style-ring .stopwatch-ring-track {
+  stroke: color-mix(in srgb, var(--ring-color, var(--accent)) 35%, transparent);
+}
+.board-grid .stopwatch-style-ring .stopwatch-ring-progress.hours {
+  stroke: var(--ring-color, var(--accent));
+}
+.board-grid .stopwatch-style-ring .stopwatch-ring-progress.minutes {
+  stroke: color-mix(in srgb, var(--ring-color, var(--accent)) 82%, var(--panel));
+}
+.board-grid .stopwatch-style-ring .stopwatch-ring-progress.seconds {
+  stroke: color-mix(in srgb, var(--ring-color, var(--accent)) 65%, var(--panel));
+}
+.ring-color-control, .ring-color-reset {
+  position: absolute;
+  top: 6px;
+  width: 26px;
+  height: 26px;
+  z-index: 6;
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+}
+.ring-color-control { right: 60px; display: grid; place-items: center; }
+.ring-color-control input {
+  width: 24px;
+  height: 24px;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: var(--panel);
+  cursor: pointer;
+}
+.ring-color-reset {
+  right: 88px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--panel);
+  color: var(--text);
+}
+.stopwatch-widget:hover :is(.ring-color-control, .ring-color-reset),
+.stopwatch-widget:focus-within :is(.ring-color-control, .ring-color-reset) {
+  opacity: 1;
+  visibility: visible;
+}
+@media (hover: none) {
+  .ring-color-control, .ring-color-reset { opacity: 1; visibility: visible; }
+}

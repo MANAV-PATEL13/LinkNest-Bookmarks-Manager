@@ -70,1059 +70,9 @@
   "themes": {
     "dark": [
       {
-        "id": "dark/custom/blue-hour-harbor-drive",
-        "file": "wallpaper/custom/blue-hour-harbor-drive.webp",
-        "label": "Blue Hour Harbor Drive",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/10041",
-        "file": "wallpaper/dark/10041.webp",
-        "label": "Digital Ocean",
-        "style": {
-          "primary": "#429B65",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#F0FFF1",
-          "boardBackgroundColor": "#172B2A",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#2F413F",
-          "inactiveControlOpacity": 0.5,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#040B08",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#1E2924",
-          "popupCardBackgroundOpacity": 0.2,
-          "dropdownBackgroundColor": "#0B1414",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#000000",
-            "topOpacity": 0.3,
-            "bottomColor": "#000000",
-            "bottomOpacity": 0.4
-          }
-        }
-      },
-      {
-        "id": "dark/10000",
-        "file": "wallpaper/dark/10000.webp",
-        "label": "Halo Dusk",
-        "style": {
-          "primary": "#D9081D",
-          "activeTextColor": "#20090A",
-          "tabHoverTextColor": "#D5DEE8",
-          "inactiveTabTextColor": "#B8C5D1",
-          "boardTextColor": "#B8C5D1",
-          "linkDescriptionTextColor": "#8A9AAA",
-          "iconColor": "#B8C5D1",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#121212",
-          "boardBackgroundOpacity": 0.55,
-          "boardBackdropBlur": 12,
-          "boardBackdropSaturate": 145,
-          "inactiveControlColor": "#230B0A",
-          "inactiveControlOpacity": 0.45,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#230B0A",
-          "popupBackgroundOpacity": 1,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#230B0A",
-          "dropdownBackgroundOpacity": 0.65,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#000000",
-            "topOpacity": 0.7,
-            "bottomColor": "#212531",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10001",
-        "file": "wallpaper/dark/10001.webp",
-        "label": "Sun Caravan",
-        "style": {
-          "primary": "#D35722",
-          "activeTextColor": "#1A1F2E",
-          "tabHoverTextColor": "#D5DEE8",
-          "inactiveTabTextColor": "#B8C5D1",
-          "boardTextColor": "#B8C5D1",
-          "linkDescriptionTextColor": "#8A9AAA",
-          "iconColor": "#B8C5D1",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#D1D1D1",
-          "boardBackgroundColor": "#2F1B0F",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#2F1B0F",
-          "inactiveControlOpacity": 0.4,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#251009",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#2F1B0F",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#A2321F",
-            "topOpacity": 0.8,
-            "bottomColor": "#000000",
-            "bottomOpacity": 0.5
-          }
-        }
-      },
-      {
-        "id": "dark/10002",
-        "file": "wallpaper/dark/10002.webp",
-        "label": "Ember Drive",
-        "style": {
-          "primary": "#EC9958",
-          "activeTextColor": "#111827",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFC281",
-          "boardBackgroundColor": "#1D1107",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 135,
-          "inactiveControlColor": "#1D1107",
-          "inactiveControlOpacity": 0.4,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#1D0F07",
-          "popupBackgroundOpacity": 0.6,
-          "popupCardBackgroundColor": "#707070",
-          "popupCardBackgroundOpacity": 0.15,
-          "dropdownBackgroundColor": "#43210F",
-          "dropdownBackgroundOpacity": 0.95,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#2E170F",
-            "topOpacity": 0.6,
-            "bottomColor": "#471F0E",
-            "bottomOpacity": 0.1
-          }
-        }
-      },
-      {
-        "id": "dark/10003",
-        "file": "wallpaper/dark/10003.webp",
-        "label": "Stone Dawn",
-        "style": {
-          "primary": "#A8A8A8",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#1B1C17",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#1B1C17",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#1C1C1C",
-          "popupBackgroundOpacity": 0.75,
-          "popupCardBackgroundColor": "#2A2B26",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#181914",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#2A2B26",
-            "topOpacity": 0,
-            "bottomColor": "#0C0D08",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10004",
-        "file": "wallpaper/dark/10004.webp",
-        "label": "Crimson Gate",
-        "style": {
-          "primary": "#BB1D1B",
-          "activeTextColor": "#FFFFFF",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#311D1B",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 10,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#5E5655",
-          "inactiveControlOpacity": 0.25,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#080202",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#2B2626",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#060809",
-            "topOpacity": 0.4,
-            "bottomColor": "#080B0D",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10005",
-        "file": "wallpaper/dark/10005.webp",
-        "label": "Neon Oracle",
-        "style": {
-          "primary": "#8B52F4",
-          "activeTextColor": "#1A1F2E",
-          "tabHoverTextColor": "#D5DEE8",
-          "inactiveTabTextColor": "#B8C5D1",
-          "boardTextColor": "#B8C5D1",
-          "linkDescriptionTextColor": "#8A9AAA",
-          "iconColor": "#B8C5D1",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#2C333A",
-          "boardBackgroundOpacity": 0.4,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 115,
-          "inactiveControlColor": "#2B333B",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#110E1B",
-          "popupBackgroundOpacity": 1,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#20212F",
-          "dropdownBackgroundOpacity": 0.95,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#210F43",
-            "topOpacity": 0.8,
-            "bottomColor": "#000000",
-            "bottomOpacity": 0.4
-          }
-        }
-      },
-      {
-        "id": "dark/10006",
-        "file": "wallpaper/dark/10006.webp",
-        "label": "Poppy Drift",
-        "style": {
-          "primary": "#A21616",
-          "activeTextColor": "#F8FBFF",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#682222",
-          "boardBackgroundOpacity": 0.35,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 90,
-          "inactiveControlColor": "#43110F",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#150604",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#312220",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#1F100E",
-          "dropdownBackgroundOpacity": 0.8,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#000000",
-            "topOpacity": 0.5,
-            "bottomColor": "#3B0402",
-            "bottomOpacity": 0.3
-          }
-        }
-      },
-      {
-        "id": "dark/10007",
-        "file": "wallpaper/dark/10007.webp",
-        "label": "Clockwork Eye",
-        "style": {
-          "primary": "#CC3524",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#D5DEE8",
-          "inactiveTabTextColor": "#B8C5D1",
-          "boardTextColor": "#B8C5D1",
-          "linkDescriptionTextColor": "#8A9AAA",
-          "iconColor": "#B8C5D1",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#000000",
-          "boardBackgroundOpacity": 0.35,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#000000",
-          "inactiveControlOpacity": 0.35,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#1A0F10",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#291617",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#B03636",
-            "topOpacity": 0.3,
-            "bottomColor": "#000000",
-            "bottomOpacity": 0.5
-          }
-        }
-      },
-      {
-        "id": "dark/10008",
-        "file": "wallpaper/dark/10008.webp",
-        "label": "Solar Portal",
-        "style": {
-          "primary": "#EFB56C",
-          "activeTextColor": "#111827",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFDE95",
-          "boardBackgroundColor": "#1C1917",
-          "boardBackgroundOpacity": 0.35,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#363331",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#0F0C0A",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#2B2826",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#191614",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#2B2826",
-            "topOpacity": 0.2,
-            "bottomColor": "#0D0A08",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10009",
-        "file": "wallpaper/dark/10009.webp",
-        "label": "Vault Light",
-        "style": {
-          "primary": "#DDAE78",
-          "activeTextColor": "#111827",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#F8D9B5",
-          "boardBackgroundColor": "#1C1817",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#363231",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#0F0B0A",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#2B2726",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#191514",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#2B2726",
-            "topOpacity": 0.5,
-            "bottomColor": "#0D0908",
-            "bottomOpacity": 0.5
-          }
-        }
-      },
-      {
-        "id": "dark/10010",
-        "file": "wallpaper/dark/10010.webp",
-        "label": "Amber Passage",
-        "style": {
-          "primary": "#E15205",
-          "activeTextColor": "#0D0D0D",
-          "tabHoverTextColor": "#D5DEE8",
-          "inactiveTabTextColor": "#B8C5D1",
-          "boardTextColor": "#B8C5D1",
-          "linkDescriptionTextColor": "#8A9AAA",
-          "iconColor": "#B8C5D1",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#1C1512",
-          "boardBackgroundOpacity": 0.55,
-          "boardBackdropBlur": 22,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#4C433E",
-          "inactiveControlOpacity": 0.3,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#15100E",
-          "popupBackgroundOpacity": 0.35,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#16181D",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#000000",
-            "topOpacity": 0.3,
-            "bottomColor": "#000000",
-            "bottomOpacity": 0.6
-          }
-        }
-      },
-      {
-        "id": "dark/10011",
-        "file": "wallpaper/dark/10011.webp",
-        "label": "Mist Valley",
-        "style": {
-          "primary": "#337385",
-          "activeTextColor": "#F8FBFF",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#071317",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 4,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#081317",
-          "inactiveControlOpacity": 0.3,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#0A1A1F",
-          "popupBackgroundOpacity": 0.75,
-          "popupCardBackgroundColor": "#2E3A3E",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#09232A",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#3E808F",
-            "topOpacity": 0.4,
-            "bottomColor": "#153239",
-            "bottomOpacity": 0.1
-          }
-        }
-      },
-      {
-        "id": "dark/10012",
-        "file": "wallpaper/dark/10012.webp",
-        "label": "Phantom Reach",
-        "style": {
-          "primary": "#FFFFFF",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#111722",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#111722",
-          "inactiveControlOpacity": 0.55,
-          "inactiveControlBackdropBlur": 3,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#091120",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.1,
-          "dropdownBackgroundColor": "#0E141F",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#041434",
-            "topOpacity": 0,
-            "bottomColor": "#041434",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10013",
-        "file": "wallpaper/dark/10013.webp",
-        "label": "Wraith Circle",
-        "style": {
-          "primary": "#735B45",
-          "activeTextColor": "#F8FBFF",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#1C1917",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#363331",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#0F0C0A",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#2B2826",
-          "popupCardBackgroundOpacity": 0.55,
-          "dropdownBackgroundColor": "#191614",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#2B2826",
-            "topOpacity": 0.4,
-            "bottomColor": "#0D0A08",
-            "bottomOpacity": 0.2
-          }
-        }
-      },
-      {
-        "id": "dark/10014",
-        "file": "wallpaper/dark/10014.webp",
-        "label": "Marble Gaze",
-        "style": {
-          "primary": "#FFFFFF",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#151A1E",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 6,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#2F3438",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#080D11",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.1,
-          "dropdownBackgroundColor": "#12171B",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#000000",
-            "topOpacity": 0.3,
-            "bottomColor": "#060B0F",
-            "bottomOpacity": 0.4
-          }
-        }
-      },
-      {
-        "id": "dark/10015",
-        "file": "wallpaper/dark/10015.webp",
-        "label": "Chrome Tide",
-        "style": {
-          "primary": "#E1B47A",
-          "activeTextColor": "#111827",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#303030",
-          "boardBackgroundOpacity": 0.55,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#303030",
-          "inactiveControlOpacity": 0.5,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#2B3435",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#475051",
-          "popupCardBackgroundOpacity": 0.3,
-          "dropdownBackgroundColor": "#353E3F",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#475051",
-            "topOpacity": 0,
-            "bottomColor": "#293233",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10016",
-        "file": "wallpaper/dark/10016.webp",
-        "label": "Fallen Seraph",
-        "style": {
-          "primary": "#FFFFFF",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#17191C",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#313336",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#0A0C0F",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#141619",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#000000",
-            "topOpacity": 0.3,
-            "bottomColor": "#080A0D",
-            "bottomOpacity": 0.2
-          }
-        }
-      },
-      {
-        "id": "dark/10017",
-        "file": "wallpaper/dark/10017.webp",
-        "label": "Fog Pilgrims",
-        "style": {
-          "primary": "#FFFFFF",
-          "activeTextColor": "#1A1F2E",
-          "tabHoverTextColor": "#D5DEE8",
-          "inactiveTabTextColor": "#B8C5D1",
-          "boardTextColor": "#B8C5D1",
-          "linkDescriptionTextColor": "#8A9AAA",
-          "iconColor": "#B8C5D1",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#1C1C1C",
-          "boardBackgroundOpacity": 0.55,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 140,
-          "inactiveControlColor": "#1C1C1C",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#171717",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#2E2E2E",
-          "dropdownBackgroundOpacity": 0.95,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#4B4B4B",
-            "topOpacity": 0.5,
-            "bottomColor": "#101010",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10018",
-        "file": "wallpaper/dark/10018.webp",
-        "label": "Ember Monolith",
-        "style": {
-          "primary": "#C84419",
-          "activeTextColor": "#111827",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#171B1C",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#313536",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#0A0E0F",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#262A2B",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#141819",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#262A2B",
-            "topOpacity": 0,
-            "bottomColor": "#080C0D",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10019",
-        "file": "wallpaper/dark/10019.webp",
-        "label": "Rift Watch",
-        "style": {
-          "primary": "#479AB8",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#B6EAFB",
-          "boardBackgroundColor": "#1B2F36",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#1C2F36",
-          "inactiveControlOpacity": 0.35,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#0C1C22",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#ABC1C9",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#26505F",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#414C50",
-            "topOpacity": 0,
-            "bottomColor": "#232E32",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10020",
-        "file": "wallpaper/dark/10020.webp",
-        "label": "Violet Tempest",
-        "style": {
-          "primary": "#6F3D7B",
-          "activeTextColor": "#F8FBFF",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#131118",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#271D2A",
-          "inactiveControlOpacity": 0.5,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#140C18",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#493A50",
-          "popupCardBackgroundOpacity": 0.15,
-          "dropdownBackgroundColor": "#231A29",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#6E3D7B",
-            "topOpacity": 0.2,
-            "bottomColor": "#161721",
-            "bottomOpacity": 0.3
-          }
-        }
-      },
-      {
-        "id": "dark/10021",
-        "file": "wallpaper/dark/10021.webp",
-        "label": "White Nocturne",
-        "style": {
-          "primary": "#DAB9AC",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFDBE1",
-          "boardBackgroundColor": "#1E1516",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#382F30",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#110809",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#2D2425",
-          "popupCardBackgroundOpacity": 0.4,
-          "dropdownBackgroundColor": "#1B1213",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#2D2425",
-            "topOpacity": 0,
-            "bottomColor": "#0F0607",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "dark/10022",
-        "file": "wallpaper/dark/10022.webp",
-        "label": "Summit Glow",
-        "style": {
-          "primary": "#FFFFFF",
-          "activeTextColor": "#1A1F2E",
-          "tabHoverTextColor": "#D5DEE8",
-          "inactiveTabTextColor": "#B8C5D1",
-          "boardTextColor": "#B8C5D1",
-          "linkDescriptionTextColor": "#8A9AAA",
-          "iconColor": "#B8C5D1",
-          "tabArrowColor": "#B8C5D1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#292E3D",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#292E3D",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#282C34",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#21252F",
-          "dropdownBackgroundOpacity": 0.95,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#282B2E",
-            "topOpacity": 0.2,
-            "bottomColor": "#08090B",
-            "bottomOpacity": 0.6
-          }
-        }
-      },
-      {
-        "id": "dark/10023",
-        "file": "wallpaper/dark/10023.webp",
-        "label": "Crescent Ember",
-        "style": {
-          "primary": "#ECB246",
-          "activeTextColor": "#111827",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFE99C",
-          "boardBackgroundColor": "#171A1C",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#313436",
-          "inactiveControlOpacity": 0.6,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#0A0D0F",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#ECB246",
-          "popupCardBackgroundOpacity": 0.05,
-          "dropdownBackgroundColor": "#141719",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#191D21",
-            "topOpacity": 0.3,
-            "bottomColor": "#191D21",
-            "bottomOpacity": 0.1
-          }
-        }
-      },
-      {
-        "id": "dark/10024",
-        "file": "wallpaper/dark/10024.webp",
-        "label": "Blind Divinity",
-        "style": {
-          "primary": "#9F7232",
-          "activeTextColor": "#F8FBFF",
-          "tabHoverTextColor": "#F8FBFF",
-          "inactiveTabTextColor": "#F8FBFF",
-          "boardTextColor": "#F8FBFF",
-          "linkDescriptionTextColor": "#D4D7DB",
-          "iconColor": "#F8FBFF",
-          "tabArrowColor": "#F8FBFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#121621",
-          "boardBackgroundOpacity": 0.35,
-          "boardBackdropBlur": 13,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#121621",
-          "inactiveControlOpacity": 0.25,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#191206",
-          "popupBackgroundOpacity": 0.9,
-          "popupCardBackgroundColor": "#312A21",
-          "popupCardBackgroundOpacity": 0.6,
-          "dropdownBackgroundColor": "#271D11",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#E2A34B",
-            "topOpacity": 0.3,
-            "bottomColor": "#030712",
-            "bottomOpacity": 0.2
-          }
-        }
-      },
-      {
-        "id": "dark/custom/midnight-formula-one",
-        "file": "wallpaper/custom/midnight-formula-one.webp",
-        "label": "Midnight Formula One",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/brooklyn-bridge-dusk",
-        "file": "wallpaper/custom/brooklyn-bridge-dusk.webp",
-        "label": "Brooklyn Bridge at Dusk",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/amber-city-towers",
-        "file": "wallpaper/custom/amber-city-towers.webp",
-        "label": "Amber City Towers",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/autumn-city-skyline",
-        "file": "wallpaper/custom/autumn-city-skyline.webp",
-        "label": "Autumn Skyline",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/city-lights-after-dark",
-        "file": "wallpaper/custom/city-lights-after-dark.webp",
-        "label": "City Lights After Dark",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
         "id": "dark/custom/violet-mountain-night",
         "file": "wallpaper/custom/violet-mountain-night.webp",
         "label": "Violet Mountain Night",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/golden-hour-lake",
-        "file": "wallpaper/custom/golden-hour-lake.webp",
-        "label": "Golden Hour Lake",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/autumn-european-landmark",
-        "file": "wallpaper/custom/autumn-european-landmark.webp",
-        "label": "Autumn European Landmark",
         "style": {
           "primary": "#75C9FF",
           "boardBackgroundColor": "#101A29",
@@ -1153,64 +103,9 @@
         }
       },
       {
-        "id": "dark/custom/violin-in-the-dark",
-        "file": "wallpaper/custom/violin-in-the-dark.webp",
-        "label": "Violin in the Dark",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
         "id": "dark/custom/abstract-celestial-figure",
         "file": "wallpaper/custom/abstract-celestial-figure.webp",
         "label": "Abstract Celestial Figure",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/sunset-over-water",
-        "file": "wallpaper/custom/sunset-over-water.webp",
-        "label": "Sunset over Water",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/solitary-winter-tree",
-        "file": "wallpaper/custom/solitary-winter-tree.webp",
-        "label": "Solitary Winter Tree",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/new-york-from-above",
-        "file": "wallpaper/custom/new-york-from-above.webp",
-        "label": "New York from Above",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
-        "id": "dark/custom/moonlit-mountain",
-        "file": "wallpaper/custom/moonlit-mountain.webp",
-        "label": "Moonlit Mountain",
         "style": {
           "primary": "#75C9FF",
           "boardBackgroundColor": "#101A29",
@@ -1230,17 +125,6 @@
         }
       },
       {
-        "id": "dark/custom/deadpool-in-the-shadows",
-        "file": "wallpaper/custom/deadpool-in-the-shadows.webp",
-        "label": "Deadpool in the Shadows",
-        "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
-        }
-      },
-      {
         "id": "dark/custom/mustang-under-red-lights",
         "file": "wallpaper/custom/mustang-under-red-lights.webp",
         "label": "Mustang under Red Lights",
@@ -1252,454 +136,165 @@
         }
       },
       {
-        "id": "dark/custom/inked-spider-man",
-        "file": "wallpaper/custom/inked-spider-man.webp",
-        "label": "Inked Spider-Man",
+        "id": "dark/custom/black-sand-ripples",
+        "file": "wallpaper/custom/black-sand-ripples.jpg",
+        "label": "Black Sand Ripples",
         "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
         }
       },
       {
-        "id": "dark/custom/sydney-harbour-sunset",
-        "file": "wallpaper/custom/sydney-harbour-sunset.webp",
-        "label": "Sydney Harbour at Sunset",
+        "id": "dark/custom/alpine-starlight",
+        "file": "wallpaper/custom/alpine-starlight.jpg",
+        "label": "Alpine Starlight",
         "style": {
-          "primary": "#75C9FF",
-          "boardBackgroundColor": "#101A29",
-          "boardBackgroundOpacity": 0.56,
-          "boardBackdropBlur": 15
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/arctic-water",
+        "file": "wallpaper/custom/arctic-water.jpg",
+        "label": "Arctic Water",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/winter-tree",
+        "file": "wallpaper/custom/winter-tree.jpg",
+        "label": "Winter Tree",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/harbour-at-night",
+        "file": "wallpaper/custom/harbour-at-night.jpg",
+        "label": "Harbour at Night",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/sunset-silhouette",
+        "file": "wallpaper/custom/sunset-silhouette.jpg",
+        "label": "Sunset Silhouette",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/moonlit-mountains-illustration",
+        "file": "wallpaper/custom/moonlit-mountains-illustration.jpg",
+        "label": "Moonlit Mountains Illustration",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/misty-forest",
+        "file": "wallpaper/custom/misty-forest.jpg",
+        "label": "Misty Forest",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/emerald-ribbons",
+        "file": "wallpaper/custom/emerald-ribbons.jpg",
+        "label": "Emerald Ribbons",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/teal-ribbons",
+        "file": "wallpaper/custom/teal-ribbons.jpg",
+        "label": "Teal Ribbons",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/industrial-sunset",
+        "file": "wallpaper/custom/industrial-sunset.jpg",
+        "label": "Industrial Sunset",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/crimson-guardian",
+        "file": "wallpaper/custom/crimson-guardian.jpg",
+        "label": "Crimson Guardian",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/white-geometric-forms",
+        "file": "wallpaper/custom/white-geometric-forms.jpg",
+        "label": "White Geometric Forms",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "dark/custom/forest-ferns",
+        "file": "wallpaper/custom/forest-ferns.jpg",
+        "label": "Forest Ferns",
+        "style": {
+          "primary": "#05E57B",
+          "boardBackgroundColor": "#292E3D",
+          "boardBackgroundOpacity": 0.5,
+          "boardBackdropBlur": 16
         }
       }
     ],
     "light": [
       {
-        "id": "light/custom/blue-hour-harbor-drive",
-        "file": "wallpaper/custom/blue-hour-harbor-drive.webp",
-        "label": "Blue Hour Harbor Drive",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/10025",
-        "file": "wallpaper/light/10025.webp",
-        "label": "Thorn Saint",
-        "style": {
-          "primary": "#AA9374",
-          "activeTextColor": "#111827",
-          "tabHoverTextColor": "#111827",
-          "inactiveTabTextColor": "#111827",
-          "boardTextColor": "#111827",
-          "linkDescriptionTextColor": "#3A4150",
-          "iconColor": "#111827",
-          "tabArrowColor": "#111827",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#ECECEA",
-          "boardBackgroundOpacity": 0.4,
-          "boardBackdropBlur": 7,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#CDCDCB",
-          "inactiveControlOpacity": 0.45,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#E2E2E0",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#F1F1EF",
-          "popupCardBackgroundOpacity": 0.95,
-          "dropdownBackgroundColor": "#D8D8D6",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#A99374",
-            "topOpacity": 0.2,
-            "bottomColor": "#000000",
-            "bottomOpacity": 0.2
-          }
-        }
-      },
-      {
-        "id": "light/10026",
-        "file": "wallpaper/light/10026.webp",
-        "label": "Halo Drive",
-        "style": {
-          "primary": "#F51372",
-          "activeTextColor": "#F8FBFF",
-          "tabHoverTextColor": "#111827",
-          "inactiveTabTextColor": "#111827",
-          "boardTextColor": "#111827",
-          "linkDescriptionTextColor": "#3A4150",
-          "iconColor": "#111827",
-          "tabArrowColor": "#FFFFFF",
-          "addBoardColor": "#FFF0F0",
-          "boardBackgroundColor": "#FFE0EA",
-          "boardBackgroundOpacity": 0.45,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 165,
-          "inactiveControlColor": "#FFFFFF",
-          "inactiveControlOpacity": 0.25,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 150,
-          "popupBackgroundColor": "#E3D4F2",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#DFE6EB",
-          "popupCardBackgroundOpacity": 0.45,
-          "dropdownBackgroundColor": "#C7A1D4",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#F63C8C",
-            "topOpacity": 0.7,
-            "bottomColor": "#C6CDD2",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "light/10027",
-        "file": "wallpaper/light/10027.webp",
-        "label": "Horizon Walk",
-        "style": {
-          "primary": "#25C0F4",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#000000",
-          "inactiveTabTextColor": "#273D57",
-          "boardTextColor": "#273D57",
-          "linkDescriptionTextColor": "#37424E",
-          "iconColor": "#273D57",
-          "tabArrowColor": "#A1DCF1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#FFFFFF",
-          "boardBackgroundOpacity": 0.45,
-          "boardBackdropBlur": 10,
-          "boardBackdropSaturate": 125,
-          "inactiveControlColor": "#B8EEFF",
-          "inactiveControlOpacity": 0.7,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#D1F6FF",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#E0F7FF",
-          "popupCardBackgroundOpacity": 0.95,
-          "dropdownBackgroundColor": "#E5F6FF",
-          "dropdownBackgroundOpacity": 0.95,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#00A1D1",
-            "topOpacity": 0.2,
-            "bottomColor": "#D7B792",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "light/10028",
-        "file": "wallpaper/light/10028.webp",
-        "label": "Dragon Oath",
-        "style": {
-          "primary": "#B68D68",
-          "activeTextColor": "#111827",
-          "tabHoverTextColor": "#111827",
-          "inactiveTabTextColor": "#111827",
-          "boardTextColor": "#111827",
-          "linkDescriptionTextColor": "#292929",
-          "iconColor": "#111827",
-          "tabArrowColor": "#FFFFFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#E3E4E2",
-          "boardBackgroundOpacity": 0.2,
-          "boardBackdropBlur": 8,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#C4C5C3",
-          "inactiveControlOpacity": 0.45,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#ECE5DF",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#E8E9E7",
-          "popupCardBackgroundOpacity": 0.95,
-          "dropdownBackgroundColor": "#CFD0CE",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#EDEEEC",
-            "topOpacity": 0,
-            "bottomColor": "#B1ADA4",
-            "bottomOpacity": 0.3
-          }
-        }
-      },
-      {
-        "id": "light/10029",
-        "file": "wallpaper/light/10029.webp",
-        "label": "Sky Reverie",
-        "style": {
-          "primary": "#F96903",
-          "activeTextColor": "#FFFFFF",
-          "tabHoverTextColor": "#111827",
-          "inactiveTabTextColor": "#111827",
-          "boardTextColor": "#111827",
-          "linkDescriptionTextColor": "#50565E",
-          "iconColor": "#111827",
-          "tabArrowColor": "#273D57",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#FFFFFF",
-          "boardBackgroundOpacity": 0,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 65,
-          "inactiveControlColor": "#CCC9C1",
-          "inactiveControlOpacity": 0.45,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#E1DED6",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#F0EDE5",
-          "popupCardBackgroundOpacity": 0.95,
-          "dropdownBackgroundColor": "#E9C160",
-          "dropdownBackgroundOpacity": 0.95,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#F5F2EA",
-            "topOpacity": 0,
-            "bottomColor": "#D7D4CC",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "light/10030",
-        "file": "wallpaper/light/10030.webp",
-        "label": "Lilac Drift",
-        "style": {
-          "primary": "#C275C0",
-          "activeTextColor": "#000000",
-          "tabHoverTextColor": "#111827",
-          "inactiveTabTextColor": "#111827",
-          "boardTextColor": "#111827",
-          "linkDescriptionTextColor": "#3A4150",
-          "iconColor": "#111827",
-          "tabArrowColor": "#111827",
-          "addBoardColor": "#000000",
-          "boardBackgroundColor": "#E3E2E7",
-          "boardBackgroundOpacity": 0.5,
-          "boardBackdropBlur": 16,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#E3E2E7",
-          "inactiveControlOpacity": 0.45,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#E8DFFB",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.25,
-          "dropdownBackgroundColor": "#DCD1F0",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#EDECF1",
-            "topOpacity": 0.2,
-            "bottomColor": "#CFCED3",
-            "bottomOpacity": 0.4
-          }
-        }
-      },
-      {
-        "id": "light/10031",
-        "file": "wallpaper/light/10031.webp",
-        "label": "Moonstride",
-        "style": {
-          "primary": "#0F5B8A",
-          "activeTextColor": "#F8FBFF",
-          "tabHoverTextColor": "#111827",
-          "inactiveTabTextColor": "#111827",
-          "boardTextColor": "#111827",
-          "linkDescriptionTextColor": "#303030",
-          "iconColor": "#111827",
-          "tabArrowColor": "#FFFFFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#DBF1FF",
-          "boardBackgroundOpacity": 0.45,
-          "boardBackdropBlur": 4,
-          "boardBackdropSaturate": 130,
-          "inactiveControlColor": "#DAF2FF",
-          "inactiveControlOpacity": 0.45,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#C9D6DE",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#FFFFFF",
-          "popupCardBackgroundOpacity": 0.6,
-          "dropdownBackgroundColor": "#D1D2D3",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#2794DD",
-            "topOpacity": 0.2,
-            "bottomColor": "#B5BDBE",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "light/10032",
-        "file": "wallpaper/light/10032.webp",
-        "label": "Cloudwalker",
-        "style": {
-          "primary": "#2362A9",
-          "activeTextColor": "#F8FBFF",
-          "tabHoverTextColor": "#111827",
-          "inactiveTabTextColor": "#111827",
-          "boardTextColor": "#111827",
-          "linkDescriptionTextColor": "#3A4150",
-          "iconColor": "#111827",
-          "tabArrowColor": "#7A99C1",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#FFFFFF",
-          "boardBackgroundOpacity": 0.4,
-          "boardBackdropBlur": 3,
-          "boardBackdropSaturate": 120,
-          "inactiveControlColor": "#CDE3FF",
-          "inactiveControlOpacity": 0.55,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#CFD5DB",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#DEE4EA",
-          "popupCardBackgroundOpacity": 0.95,
-          "dropdownBackgroundColor": "#C5CBD1",
-          "dropdownBackgroundOpacity": 0.9,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#3384E1",
-            "topOpacity": 0.3,
-            "bottomColor": "#6689B7",
-            "bottomOpacity": 0.4
-          }
-        }
-      },
-      {
-        "id": "light/10033",
-        "file": "wallpaper/light/10033.webp",
-        "label": "Snow Wanderer",
-        "style": {
-          "primary": "#007694",
-          "activeTextColor": "#F4FBF8",
-          "tabHoverTextColor": "#2B2B2B",
-          "inactiveTabTextColor": "#2B2B2B",
-          "boardTextColor": "#273D57",
-          "linkDescriptionTextColor": "#27333F",
-          "iconColor": "#273D57",
-          "tabArrowColor": "#FFFFFF",
-          "addBoardColor": "#FFFFFF",
-          "boardBackgroundColor": "#ADEFFF",
-          "boardBackgroundOpacity": 0.65,
-          "boardBackdropBlur": 8,
-          "boardBackdropSaturate": 150,
-          "inactiveControlColor": "#BDEEFF",
-          "inactiveControlOpacity": 0.65,
-          "inactiveControlBackdropBlur": 12,
-          "inactiveControlBackdropSaturate": 120,
-          "popupBackgroundColor": "#BDEEFF",
-          "popupBackgroundOpacity": 0.95,
-          "popupCardBackgroundColor": "#D1F3FF",
-          "popupCardBackgroundOpacity": 1,
-          "dropdownBackgroundColor": "#C2F3FF",
-          "dropdownBackgroundOpacity": 0.6,
-          "overlay": {
-            "angle": 180,
-            "topColor": "#F5F4F0",
-            "topOpacity": 0,
-            "bottomColor": "#F5F4F0",
-            "bottomOpacity": 0
-          }
-        }
-      },
-      {
-        "id": "light/custom/midnight-formula-one",
-        "file": "wallpaper/custom/midnight-formula-one.webp",
-        "label": "Midnight Formula One",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/brooklyn-bridge-dusk",
-        "file": "wallpaper/custom/brooklyn-bridge-dusk.webp",
-        "label": "Brooklyn Bridge at Dusk",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/amber-city-towers",
-        "file": "wallpaper/custom/amber-city-towers.webp",
-        "label": "Amber City Towers",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/autumn-city-skyline",
-        "file": "wallpaper/custom/autumn-city-skyline.webp",
-        "label": "Autumn Skyline",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/city-lights-after-dark",
-        "file": "wallpaper/custom/city-lights-after-dark.webp",
-        "label": "City Lights After Dark",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
         "id": "light/custom/violet-mountain-night",
         "file": "wallpaper/custom/violet-mountain-night.webp",
         "label": "Violet Mountain Night",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/golden-hour-lake",
-        "file": "wallpaper/custom/golden-hour-lake.webp",
-        "label": "Golden Hour Lake",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/autumn-european-landmark",
-        "file": "wallpaper/custom/autumn-european-landmark.webp",
-        "label": "Autumn European Landmark",
         "style": {
           "primary": "#187E83",
           "boardBackgroundColor": "#F6F8FA",
@@ -1730,64 +325,9 @@
         }
       },
       {
-        "id": "light/custom/violin-in-the-dark",
-        "file": "wallpaper/custom/violin-in-the-dark.webp",
-        "label": "Violin in the Dark",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
         "id": "light/custom/abstract-celestial-figure",
         "file": "wallpaper/custom/abstract-celestial-figure.webp",
         "label": "Abstract Celestial Figure",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/sunset-over-water",
-        "file": "wallpaper/custom/sunset-over-water.webp",
-        "label": "Sunset over Water",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/solitary-winter-tree",
-        "file": "wallpaper/custom/solitary-winter-tree.webp",
-        "label": "Solitary Winter Tree",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/new-york-from-above",
-        "file": "wallpaper/custom/new-york-from-above.webp",
-        "label": "New York from Above",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
-        "id": "light/custom/moonlit-mountain",
-        "file": "wallpaper/custom/moonlit-mountain.webp",
-        "label": "Moonlit Mountain",
         "style": {
           "primary": "#187E83",
           "boardBackgroundColor": "#F6F8FA",
@@ -1807,17 +347,6 @@
         }
       },
       {
-        "id": "light/custom/deadpool-in-the-shadows",
-        "file": "wallpaper/custom/deadpool-in-the-shadows.webp",
-        "label": "Deadpool in the Shadows",
-        "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
-        }
-      },
-      {
         "id": "light/custom/mustang-under-red-lights",
         "file": "wallpaper/custom/mustang-under-red-lights.webp",
         "label": "Mustang under Red Lights",
@@ -1829,25 +358,157 @@
         }
       },
       {
-        "id": "light/custom/inked-spider-man",
-        "file": "wallpaper/custom/inked-spider-man.webp",
-        "label": "Inked Spider-Man",
+        "id": "light/custom/black-sand-ripples",
+        "file": "wallpaper/custom/black-sand-ripples.jpg",
+        "label": "Black Sand Ripples",
         "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
         }
       },
       {
-        "id": "light/custom/sydney-harbour-sunset",
-        "file": "wallpaper/custom/sydney-harbour-sunset.webp",
-        "label": "Sydney Harbour at Sunset",
+        "id": "light/custom/alpine-starlight",
+        "file": "wallpaper/custom/alpine-starlight.jpg",
+        "label": "Alpine Starlight",
         "style": {
-          "primary": "#187E83",
-          "boardBackgroundColor": "#F6F8FA",
-          "boardBackgroundOpacity": 0.48,
-          "boardBackdropBlur": 14
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/arctic-water",
+        "file": "wallpaper/custom/arctic-water.jpg",
+        "label": "Arctic Water",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/winter-tree",
+        "file": "wallpaper/custom/winter-tree.jpg",
+        "label": "Winter Tree",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/harbour-at-night",
+        "file": "wallpaper/custom/harbour-at-night.jpg",
+        "label": "Harbour at Night",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/sunset-silhouette",
+        "file": "wallpaper/custom/sunset-silhouette.jpg",
+        "label": "Sunset Silhouette",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/moonlit-mountains-illustration",
+        "file": "wallpaper/custom/moonlit-mountains-illustration.jpg",
+        "label": "Moonlit Mountains Illustration",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/misty-forest",
+        "file": "wallpaper/custom/misty-forest.jpg",
+        "label": "Misty Forest",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/emerald-ribbons",
+        "file": "wallpaper/custom/emerald-ribbons.jpg",
+        "label": "Emerald Ribbons",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/teal-ribbons",
+        "file": "wallpaper/custom/teal-ribbons.jpg",
+        "label": "Teal Ribbons",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/industrial-sunset",
+        "file": "wallpaper/custom/industrial-sunset.jpg",
+        "label": "Industrial Sunset",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/crimson-guardian",
+        "file": "wallpaper/custom/crimson-guardian.jpg",
+        "label": "Crimson Guardian",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/white-geometric-forms",
+        "file": "wallpaper/custom/white-geometric-forms.jpg",
+        "label": "White Geometric Forms",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
+        }
+      },
+      {
+        "id": "light/custom/forest-ferns",
+        "file": "wallpaper/custom/forest-ferns.jpg",
+        "label": "Forest Ferns",
+        "style": {
+          "primary": "#00B868",
+          "boardBackgroundColor": "#FFFFFF",
+          "boardBackgroundOpacity": 0.6,
+          "boardBackdropBlur": 16
         }
       }
     ]
@@ -1855,10 +516,26 @@
   "newUserDefault": {
     "themeMode": "dark",
     "selectionByTheme": {
-      "dark": "wallpaper/dark/10041.jpg",
-      "light": null
+      "dark": "wallpaper/custom/violet-mountain-night.webp",
+      "light": "wallpaper/custom/arctic-water.jpg"
     },
     "updatedAt": "2026-04-04T10:33:26.591Z"
   },
-  "nextWallpaperNumber": 10042
+  "liveWallpapers": [
+    {
+      "id": "formula-one-racing",
+      "label": "Formula One Racing",
+      "file": "wallpaper/live/formula-one-racing.mp4"
+    },
+    {
+      "id": "mercedes-f1",
+      "label": "Mercedes F1",
+      "file": "wallpaper/live/mercedes-f1.mp4"
+    },
+    {
+      "id": "interstellar-black-hole",
+      "label": "Interstellar Black Hole",
+      "file": "wallpaper/live/interstellar-black-hole.mp4"
+    }
+  ]
 }

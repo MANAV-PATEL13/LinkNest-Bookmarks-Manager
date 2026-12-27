@@ -1,4 +1,8 @@
+import './responsive-widgets.css';
+import { refreshWidgetContrast } from './widget-contrast.js';
+
 export function createWidgetControls({ data, save, render, icon }) {
+  let responsiveWidgets;
   function stopwatchElapsed(state, now = Date.now()) {
     return (
       Math.max(0, Number(state?.elapsedMs) || 0) +
@@ -162,6 +166,72 @@ export function createWidgetControls({ data, save, render, icon }) {
   }
   function bindPageWidgetDrag() {
     const page = data.activePage;
+    refreshWidgetContrast();
+    document.querySelectorAll('[data-ring-color]').forEach((input) => {
+      const widget = input.closest('.stopwatch-widget');
+      const defaultColor = () => {
+        const accent = getComputedStyle(widget).getPropertyValue('--accent').trim();
+        return /^#[0-9a-f]{6}$/i.test(accent) ? accent : '#72a7ff';
+      };
+      if (!data.stopwatchRingColorByPage?.[page]) input.value = defaultColor();
+      input.addEventListener('input', () => widget.style.setProperty('--ring-color', input.value));
+      input.addEventListener('change', () => {
+        data.stopwatchRingColorByPage ??= {};
+        data.stopwatchRingColorByPage[page] = input.value;
+        save();
+      });
+      widget.querySelector('[data-ring-color-reset]').onclick = (event) => {
+        event.stopPropagation();
+        delete data.stopwatchRingColorByPage?.[page];
+        widget.style.removeProperty('--ring-color');
+        input.value = defaultColor();
+        save();
+      };
+      input.addEventListener('click', (event) => event.stopPropagation());
+    });
+    document.querySelectorAll('[data-widget-appearance]').forEach((button) => {
+      button.onclick = (event) => {
+        event.stopPropagation();
+        const type = button.dataset.widgetAppearance;
+        data.widgetHiddenBackgroundByPage ??= {};
+        data.widgetHiddenBackgroundByPage[page] ??= {};
+        const hidden = !data.widgetHiddenBackgroundByPage[page][type];
+        data.widgetHiddenBackgroundByPage[page][type] = hidden;
+        button.closest('.page-widget').classList.toggle('widget-no-background', hidden);
+        button.setAttribute('aria-pressed', String(hidden));
+        button.setAttribute('aria-label', (hidden ? 'Show' : 'Hide') + ' ' + type + ' background');
+        button.title = (hidden ? 'Show' : 'Hide') + ' background';
+        save();
+      };
+    });
+    document.querySelectorAll('[data-weather-appearance]').forEach((button) => {
+      button.onclick = (event) => {
+        event.stopPropagation();
+        data.weatherHiddenBackgroundByPage ??= {};
+        const hidden = !data.weatherHiddenBackgroundByPage[page];
+        data.weatherHiddenBackgroundByPage[page] = hidden;
+        button.closest('.weather-board-widget').classList.toggle('weather-no-background', hidden);
+        button.setAttribute('aria-pressed', String(hidden));
+        button.setAttribute('aria-label', (hidden ? 'Show' : 'Hide') + ' weather background');
+        button.title = (hidden ? 'Show' : 'Hide') + ' background';
+        save();
+      };
+    });
+    responsiveWidgets?.disconnect();
+    if (typeof ResizeObserver !== 'undefined') {
+      responsiveWidgets = new ResizeObserver((entries) => {
+        for (const { target, contentRect } of entries) {
+          const { width, height } = contentRect;
+          if (!width || !height) continue;
+          const scale = Math.max(0.65, Math.min(2, width / 220, height / 135));
+          target.style.setProperty('--widget-scale', String(scale));
+          target.classList.toggle('widget-compact', width < 175 || height < 115);
+        }
+        refreshWidgetContrast();
+      });
+      document.querySelectorAll('.board-grid .clock-board-widget, .board-grid .weather-board-widget')
+        .forEach((widget) => responsiveWidgets.observe(widget));
+    }
     document.querySelectorAll('[data-clock-color], [data-clock-color-reset]').forEach((control) => {
       control.addEventListener('click', (event) => event.stopPropagation());
       control.addEventListener('dragstart', (event) => event.preventDefault());
@@ -179,7 +249,8 @@ export function createWidgetControls({ data, save, render, icon }) {
           delete clock.textColor;
           widget.style.removeProperty('--clock-text');
           const input = widget.querySelector('[data-clock-color]');
-          if (input) input.value = clock.hideBackground ? '#28231f' : '#ffffff';
+          if (input) input.value = '#ffffff';
+          refreshWidgetContrast();
           save();
         });
       }
@@ -197,11 +268,12 @@ export function createWidgetControls({ data, save, render, icon }) {
           clock.hideBackground = !clock.hideBackground;
           widget.classList.toggle('clock-no-background', clock.hideBackground);
           const color = widget.querySelector('[data-clock-color]');
-          if (color && !clock.textColor) color.value = clock.hideBackground ? '#28231f' : '#ffffff';
+          if (color && !clock.textColor) color.value = '#ffffff';
           const label = clock.hideBackground ? 'Show clock background' : 'Hide clock background';
           button.setAttribute('aria-label', label);
           button.setAttribute('aria-pressed', String(clock.hideBackground));
           button.title = label;
+          refreshWidgetContrast();
           save();
         });
       });

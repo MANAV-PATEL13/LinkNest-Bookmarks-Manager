@@ -1,6 +1,6 @@
 import './welcome-guide.css';
 
-const steps = [
+export const guideSteps = [
   { target: '.pages', title: 'Your pages', text: 'Switch between your pages here. Use the plus button to create another page.' },
   { target: '.addpage', title: 'Create a page', text: 'Click the plus button to open the page form.', advanceClick: true },
   { target: '#pageForm input[name="name"]', title: 'Name your page', text: 'Enter a name, then click Create page. You can also continue without creating one.', section: 'pageName' },
@@ -8,7 +8,7 @@ const steps = [
   { target: '#addBoard', title: 'Add a board', text: 'Click Add Board to open the board form.', advanceClick: true, form: '#boardForm' },
   { target: '#boardForm input[name="title"]', title: 'Name your board', text: 'Enter a title and click Create board. You can continue without creating one.', section: 'boardName', form: '#boardForm' },
   { target: '.board-title', fallback: '#addBoard', title: 'Move a board', text: 'Drag a board title to move it to another position.' },
-  { target: '#dockToggle', title: 'Bottom toolbar', text: 'Open the toolbar with this arrow to reveal the quick tools.', section: 'dock' },
+  { target: '#dockToggle', title: 'Bottom toolbar', text: 'The toolbar stays open during this guide. Outside the guide, use this arrow to show or hide the quick tools.', section: 'dock' },
   { target: '#quickAdd', title: 'Save the current tab', text: 'Use this button to save the current browser tab to a board.', section: 'tools' },
   { target: '#exportBtn', title: 'Export backup', text: 'Download a copy of your workspace for later restoration.', section: 'tools' },
   { target: '#wallpaperBtn', title: 'Wallpaper gallery', text: 'Choose a background from the gallery.', section: 'tools' },
@@ -24,7 +24,8 @@ const steps = [
   { target: '[data-remove-page-widget]', fallback: '#settingsWidgetsPanel .widget-drag-preview', title: 'Remove a widget', text: 'Hover over a widget and click its × button to remove it from this page. If the page has no widgets yet, drag one here from Settings → Widgets.', section: 'removeWidget' },
 ];
 
-export function showWelcomeGuide({ prepareStep = () => {}, onClose = () => {} } = {}) {
+const steps = guideSteps;
+export function showWelcomeGuide({ prepareStep = () => {}, onClose = () => {}, startIndex = 0 } = {}) {
   if (document.querySelector('#linknest-guide')) return;
   const root = document.createElement('div');
   root.id = 'linknest-guide';
@@ -34,7 +35,7 @@ export function showWelcomeGuide({ prepareStep = () => {}, onClose = () => {} } 
   const spotlight = root.querySelector('.tour-spotlight');
   const card = root.querySelector('.tour-card');
   const content = root.querySelector('.tour-content');
-  let index = 0, target = null, frame = 0, closed = false;
+  let index = Math.max(0, Math.min(steps.length - 1, Number.isInteger(startIndex) ? startIndex : 0)), target = null, frame = 0, closed = false;
   const visibleTarget = () => {
     const step = steps[index];
     return document.querySelector(step.target) || (step.fallback && document.querySelector(step.fallback));

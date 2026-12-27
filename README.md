@@ -1,75 +1,96 @@
 # LinkNest
 
-LinkNest is a local-first bookmark dashboard that replaces the browser new tab with a visual workspace. Organize links into boards and pages, customize the look, and keep your workspace in the browser profile. No account or cloud service is required.
+LinkNest is a free, local-first bookmark dashboard for Chrome and Brave. Replace your new tab with a personal workspace of pages, boards, bookmarks, and widgets.
+
+**Version 5.1.1** | [MIT License](LICENSE) | [GitHub repository](https://github.com/MANAV-PATEL13/LinkNest-Bookmarks-Manager)
+
+## Preview
+
+### Home dashboard
+
+![LinkNest home dashboard with boards, clock, and a black hole wallpaper](assets/linknest-home-preview.webp)
+
+### Settings
+
+![LinkNest settings with project information and contact details](assets/linknest-settings-preview.webp)
 
 ## Features
 
-- Create multiple pages and organize bookmarks into boards. Rename, move, sort, search, edit, and remove bookmarks; removed items can be restored from Trash.
-- Import bookmarks from the browser in the extension, or import an HTML export, JSON backup, or text file of URLs.
-- Export and restore a JSON workspace backup.
-- Add clock, stopwatch, countdown timer, and weather widgets to pages. Weather can use a searched city or your device location.
-- Drag widgets from **Settings → Widgets** onto a page and resize them using their corner handles. Hover over a widget and select **×** to remove it.
-- Customize each clock's text color with its color picker. Use the eye button to show or hide its background and the reset button to restore the default text color.
-- Right-click a page tab to open **Page options**, or use the pin menu to select a page under **Page options**. Removed pages and their contents can be restored from Trash. LinkNest keeps at least one page.
-- Follow the interactive welcome guide on first use to explore pages, boards, the bottom toolbar, and widgets. Reopen the guide from **Settings → Info**.
-- Choose included wallpapers or use an image from your device. Set theme-specific wallpaper and adjust board color, opacity, blur, and dimming.
-- Switch between dark and light themes, choose a display language, and tune layout and bookmark display settings.
-- Use drag and drop, multi-select, keyboard shortcuts, privacy mode, and quick actions to manage the workspace.
+- **Pages and boards** - Create and pin pages, rename and move boards, and organize your workspace. Right-click a page tab or use the pin menu to open Page options.
+- **Bookmarks** - Add and edit links, search your workspace, select multiple bookmarks, and open board links together.
+- **Widgets** - Place and resize clocks, weather, stopwatches, and countdown timers. Use the eye control to show or hide widget backgrounds.
+- **Personalization** - Choose light or dark mode, select a bundled wallpaper or upload your own, and adjust board appearance. Clock text color can be customized per clock.
+- **Backup and recovery** - Import browser bookmarks or supported files, export a JSON workspace backup, and restore removed items from Trash.
+- **Help & Guide** - Search guide steps and common questions in Settings, or start an interactive walkthrough.
 
-## Run locally
+## Install in Chrome or Brave
 
-Requirements: Node.js 20 or newer.
+### From the ZIP
+
+1. Extract [linknest.zip](linknest.zip) into a folder you can keep.
+2. Open `chrome://extensions` or `brave://extensions`.
+3. Enable **Developer mode**, then select **Load unpacked**.
+4. Select the extracted folder containing `manifest.json`.
+5. Open a new tab.
+
+To update an unpacked installation, replace the extracted files with the new build and select **Reload** on the extensions page.
+
+### From source
+
+Install Node.js 20 or newer, then run
+
+```sh
+npm install
+npm run build
+```
+
+Load the generated `extension/` folder using the steps above.
+
+## Quick start
+
+1. Use **+** in the top navigation to create a page.
+2. Select **Add Board** and add bookmarks to the board.
+3. Open **Settings > Widgets**, then drag a widget preview onto the page. Drag its corner handle to resize it.
+4. Open the bottom toolbar for search, import, export, wallpapers, and Trash.
+5. Visit **Settings > Help & Guide** for searchable instructions and answers.
+
+## Local development
 
 ```sh
 npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. The web app stores workspace data in this browser's local storage. For a production build, run:
+Open the URL printed by Vite. Useful commands
 
-```sh
-npm run build
-```
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the Chromium extension in `extension/` |
+| `npm run preview` | Preview the production build |
+| `npm run format` | Format project source files |
 
-The build is written to the `extension` directory.
-
-## Install the browser extension
-
-LinkNest is a Chromium extension that replaces the new tab page. To load it in Chrome or Brave:
-
-1. Run `npm install` and `npm run build`.
-2. Open `chrome://extensions` or `brave://extensions` and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the generated `extension` directory.
-4. Open a new tab to use LinkNest.
-
-The extension requests bookmark access for importing browser bookmarks, tab access for saving the current tab, and favicon access for bookmark icons. Browser bookmarks are read only when you choose the import action. The extension build stores its workspace in extension local storage.
-
-## Share a build
-
-You can distribute a ZIP for manual installation:
+To create a new installation archive in PowerShell
 
 ```powershell
 npm run build
-Compress-Archive -Path .\extension\* -DestinationPath .\LinkNest.zip -Force
+Compress-Archive -Path .\extension\* -DestinationPath .\linknest.zip -Force
 ```
-
-Share the resulting ZIP. Recipients should extract it, open `chrome://extensions` or `brave://extensions`, enable **Developer mode**, and choose **Load unpacked**, selecting the extracted directory that contains `manifest.json`. Updates do not install automatically; after replacing the extracted files, click **Reload** on the extensions page.
 
 ## Data and privacy
 
-LinkNest has no account or cloud sync. Workspace data stays in the current browser profile unless you export a backup. Device wallpaper images and weather location settings are kept in that browser as well. Weather data is retrieved from Open-Meteo; city search uses a geocoding service.
+Workspace data stays in the current browser profile. The extension uses local extension storage and the web development version uses browser local storage. There is no account or cloud sync. Export a backup before clearing browser or extension data.
 
-## Development
-
-- `npm run dev` starts the Vite development server.
-- `npm run build` creates the extension build in `extension/`.
-- `npm run preview` serves the production build locally.
-- `npm run format` formats the JavaScript, CSS, HTML, package file, and Vite config.
+The extension requests bookmark access for import, tab access for saving the current tab, and favicon access for bookmark icons. Weather requests use Open-Meteo and its geocoding service. Device location is requested only when you choose the location option.
 
 ## License
 
-See [LICENSE](LICENSE).
+Distributed under the [MIT License](LICENSE).
 
 ## Author
 
-Created by [Manav Patel](https://github.com/MANAV-PATEL13).
+**Manav Patel**
+
+- GitHub - [MANAV-PATEL13](https://github.com/MANAV-PATEL13)
+- Email - [manavjpatel2006@gmail.com](mailto:manavjpatel2006@gmail.com)
+- Mobile - [+91 93277 15972](tel:+919327715972)
